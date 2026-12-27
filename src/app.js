@@ -187,9 +187,12 @@ async function addDialog() {
   if (!choice) return;
   const [kind, k] = choice.split(':');
   if (kind === 'new') { const it = S.make(k, 'New ' + E.TYPES[k].name.toLowerCase(), {}); doc.items.push(it); changed(it); location.hash = 'item/' + it.id; return; }
+  addMarket(k); route();
+}
+function addMarket(k) {
   const m = MARKETS.find(z => z.key === k), sources = m.sources.map(s => ({ label: `${s[0]}: ${s[1].toLocaleString('en-US')}. ${s[2]}`, url: s[3] }));
   ['Buy: ', 'Build: '].forEach((t, n) => { const it = S.make('property', t + m.name, m.scenarios[n], { sources, notes: 'Carried over from v1.6, not rechecked. ' + m.note }); doc.items.push(it); changed(it); });
-  route(); toast('Added a buy case and a build case for ' + m.name + '.');
+  toast('Added a buy case and a build case for ' + m.name + '.');
 }
 
 /* ---------- One investment ---------- */
@@ -366,16 +369,17 @@ function storage() {
 }
 
 /* ---------- Routing ---------- */
+const lessons = { main, h, flag, money, pct, goal, $, $$, toast, dialog, download, addMarket, profile: () => doc.profile };
 function route() {
   const [page, id] = (location.hash.slice(1) || 'compare').split('/');
   for (const a of $$('nav a')) { if (a.hash === '#' + (page === 'item' ? 'compare' : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
-  if (page === 'item') detail(id); else if (page === 'portfolio') portfolioPage(); else if (page === 'assumptions') assumptions(); else if (page === 'storage') storage(); else compare();
+  if (page === 'item') detail(id); else if (page === 'portfolio') portfolioPage(); else if (page === 'assumptions') assumptions(); else if (page === 'storage') storage(); else if (page === 'learn') Learn.page(id, lessons); else compare();
   status();
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
 let lastWidth = innerWidth;
 addEventListener('resize', debounce(() => { if (innerWidth === lastWidth || !$('#chart')) return; lastWidth = innerWidth; const it = find(location.hash.split('/')[1]); if (it) wealth($('#chart'), analyze(it)); }));
-addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { adopt(S.merge(doc, S.read(JSON.parse(e.newValue)))); if (!location.hash.startsWith('#item')) route(); } catch {} });
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { adopt(S.merge(doc, S.read(JSON.parse(e.newValue)))); if (!/^#(item|learn)/.test(location.hash)) route(); } catch {} });
 addEventListener('beforeunload', e => { if (!storageOK || dirtyFile) e.preventDefault(); });
 route();
 })();

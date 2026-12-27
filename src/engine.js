@@ -430,5 +430,16 @@ function portfolio(list, p) {
   return { assets, debt, equity: assets - debt, income, ready, groups: [...groups].sort((a, b) => b[1] - a[1]), access: [...access], ret: ok ? annual(total, H) : null, bad: ok ? annual(bad, H) : null, spread: ok ? spread({ put, got }, p) : null };
 }
 
-globalThis.Engine = Object.freeze({ TYPES, PROFILE, all, inputs, profile, cleanField, payment, owed, rates, run, calm, flows, yardstick, irr, npv, bondYield, priceAt, analyze, solve, sensitivity, portfolio, PATHS });
+/* One portfolio from [analysis, weight] pairs, using the shared simulated years. */
+function blend(parts, p) {
+  const total = { put: 0, got: 0 }, bad = { put: 0, got: 0 }, put = new Float64Array(PATHS), got = new Float64Array(PATHS);
+  for (const [a, w] of parts) {
+    const f = flows(a.run, p), b = flows(run(a.type, a.x, p, badCase(a.type, a.x, p)), p);
+    total.put += f.put * w; total.got += f.got * w; bad.put += b.put * w; bad.got += b.got * w;
+    for (let i = 0; i < PATHS; i++) { put[i] += a.sim.put[i] * w; got[i] += a.sim.got[i] * w; }
+  }
+  return { ret: annual(total, p.horizon), bad: annual(bad, p.horizon), spread: spread({ put, got }, p) };
+}
+
+globalThis.Engine = Object.freeze({ TYPES, PROFILE, all, inputs, profile, cleanField, payment, owed, rates, run, calm, flows, yardstick, irr, npv, bondYield, priceAt, analyze, solve, sensitivity, portfolio, blend, PATHS });
 })();
