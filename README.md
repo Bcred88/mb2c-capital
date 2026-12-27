@@ -16,8 +16,7 @@ Never put `portfolio.json` in the app repository. The app refuses to save unencr
 ## Put the app online
 
 1. On github.com, create a repository such as `mb2c-capital` and upload everything in this folder.
-2. Make a copy of `MB2C-Capital.html` named `index.html` and upload that too.
-3. Under Settings, then Pages, choose the main branch. GitHub shows the web address, which also works on iPhones.
+2. Under Settings, then Pages, choose the main branch. GitHub shows the web address, which also works on iPhones.
 
 Then open the app, go to Save and share, and link the private data repository.
 
@@ -28,4 +27,5 @@ Edit the files in `src`, then run `./build.sh` on a Mac. It runs the tests and r
 - `src/engine.js`: all calculations
 - `src/store.js`: file format, merging, v1.6 import, encryption, GitHub
 - `src/app.js`, `src/styles.css`: pages and appearance
+- `src/learn.js`: the four lessons on the Learn page
 - `src/markets.js`: Dallas-area starting points from v1.6, dated and not rechecked
