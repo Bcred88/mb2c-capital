@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5KVCDb+e5VkBngFBhRraXrb8oIyZX08Kjr7ROAWRn7E='; style-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>MB2C Capital</title>
+<style>
+:root{color-scheme:light;--ground:#eef1f4;--card:#fff;--ink:#142433;--soft:#566573;--line:#d8dfe5;--faint:#f5f7f9;--brand:#15394f;--on-brand:#fff;--link:#1b64be;--data:#257de0;--data-soft:#b6d5f8;--alt:#d4570f;--mute:#8794a0;--good:#006c10;--bad:#b3261e;--good-bg:#e3f3e5;--bad-bg:#fbe7e5;
+ font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--ground);font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ground:#0f1418;--card:#191e23;--ink:#e9eef2;--soft:#a3b0bb;--line:#313a42;--faint:#20262c;--brand:#a9cfe6;--on-brand:#0f1c26;--link:#84b9f3;--data:#338ced;--data-soft:#214a78;--alt:#f08a4f;--mute:#7e8b96;--good:#6fd181;--bad:#ff9b92;--good-bg:#17351d;--bad-bg:#43201d}}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+h1{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.4px;text-wrap:balance}h2{font-size:18px;font-weight:600;line-height:1.35}h3{font-size:15px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--link)}
+:focus-visible{outline:3px solid var(--data);outline-offset:2px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;min-height:62px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.3px;color:var(--brand);text-decoration:none}
+nav{display:flex;gap:4px;align-self:stretch;flex:1}nav a{display:flex;align-items:center;padding:8px 12px;color:var(--soft);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-bottom-color:var(--brand)}
+#saved{font-size:13px;color:var(--soft);text-decoration:none}#saved.warn{color:var(--bad);font-weight:600}
+main{padding:28px 0 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}main:focus{outline:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}.top p{color:var(--soft);max-width:68ch;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:40px;padding:7px 15px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-weight:550;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;white-space:nowrap}.btn:hover{border-color:var(--mute)}.btn.main{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}.btn.main:hover{opacity:.9}.btn.quiet{background:none;border-color:transparent;color:var(--link);padding-inline:8px}.btn.danger{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-width:0}.card>h2+*{margin-top:10px}.soft{color:var(--soft)}.small{font-size:13.5px}
+.note{background:var(--faint);border:1px solid var(--line);border-radius:8px;padding:11px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:14.5px}
+label{display:block;font-size:14px;color:var(--soft)}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:40px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:16px}textarea{resize:vertical;min-height:88px}input[aria-invalid]{border-color:var(--bad)!important}
+.unit{position:relative;display:block}.unit input{padding-right:46px!important;text-align:right}.unit.pre input{padding:7px 10px 7px 24px!important}.unit i{position:absolute;top:50%;transform:translateY(-50%);right:11px;font-style:normal;font-size:14px;color:var(--soft);pointer-events:none}.unit.pre i{right:auto;left:11px}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{display:none}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.controls label{width:230px}
+/* Comparison: every range shares one scale, so the required-return line runs through all rows. */
+.cmp{padding:0;overflow:hidden}.cmp table{width:100%;border-collapse:collapse}.cmp th{font-size:13px;font-weight:500;color:var(--soft);text-align:right;padding:12px 10px 8px;vertical-align:bottom}.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:22px}.cmp th button{all:unset;cursor:pointer}.cmp th button:hover{color:var(--ink)}.cmp th button:focus-visible{outline:3px solid var(--data)}.cmp th[aria-sort] button{color:var(--ink);font-weight:600}
+.cmp td{padding:0 10px;height:60px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.cmp td:first-child{white-space:normal;width:25%;line-height:1.3;padding-block:8px}.cmp td:first-child a{color:var(--ink);font-weight:600;text-decoration:none}.cmp td:first-child a:hover{text-decoration:underline}.cmp td:last-child,.cmp th:last-child{padding-right:22px}.cmp tbody tr:hover{background:var(--faint)}.cmp td.strip{padding:0;width:33%}
+.strip svg{display:block;width:100%}.cmp th.strip{padding:0}
+.ret{font-weight:650;font-size:17px}.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}.pill.y{background:var(--good-bg);color:var(--good)}.pill.n{background:var(--bad-bg);color:var(--bad)}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:13px;color:var(--soft);padding:12px 22px;border-top:1px solid var(--line)}.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:18px;height:8px;border-radius:2px;display:inline-block}.legend svg{flex:none}
+.split{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:20px;align-items:start}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.fields{display:grid;gap:12px}.fields .f{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:3px 12px;align-items:center}.fields .f label{line-height:1.3;color:var(--ink)}.fields .f small{grid-column:1/-1;color:var(--soft);font-size:12.5px;line-height:1.4}
+details>summary{cursor:pointer;font-weight:600;font-size:16px;padding:14px 0}details{border-top:1px solid var(--line)}details:first-of-type{border-top:0}details>.fields{padding-bottom:18px}.inputs{padding-block:6px}
+.name{font-size:26px!important;font-weight:600;border-color:transparent!important;background:none!important;padding-inline:8px!important;margin-left:-9px;letter-spacing:-.3px}.name:hover,.name:focus{border-color:var(--line)!important;background:var(--card)!important}
+.answer{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:center}.big{font-size:52px;line-height:1;font-weight:600;letter-spacing:-1.8px}.answer p{max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 22px;margin:0}.stats dt{font-size:13px;color:var(--soft);line-height:1.35}.stats dd{margin:2px 0 0;font-size:20px;font-weight:600}.stats small{display:block;font-size:12.5px;font-weight:400;color:var(--soft);line-height:1.4;margin-top:2px}
+.line{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.plain{width:100%;border-collapse:collapse;font-size:14.5px}.plain th{text-align:right;font-weight:500;color:var(--soft);font-size:13px;padding:6px 8px}.plain td{text-align:right;padding:8px;border-top:1px solid var(--line)}.plain th:first-child,.plain td:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}
+.chart{position:relative}.chart svg{display:block;touch-action:pan-y}.chart>svg{width:100%}.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:7px;box-shadow:0 5px 18px #0002;padding:8px 11px;font-size:13px;white-space:nowrap}.tip b{float:right;margin-left:14px}
+.bars{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:10px 14px;align-items:center;font-size:14.5px}.bar{height:14px;background:var(--data);border-radius:0 4px 4px 0;min-width:2px}
+.tor{display:grid;grid-template-columns:minmax(130px,1.2fr) 2fr 124px;gap:12px;align-items:center;font-size:14px}.tor .t{position:relative;height:16px}.tor .t i{position:absolute;top:2px;height:12px;background:var(--data);border-radius:3px}.tor .t u{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--ink)}.tor span:last-child{text-align:right;white-space:nowrap}
+.log{display:grid;gap:14px;margin:0;padding:0;list-style:none}.log li{border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere;white-space:pre-line}.log .row{justify-content:space-between}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.form .wide{grid-column:1/-1}.form .btn{justify-self:start}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start}.prose{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.prose>p{max-width:72ch}.card.prose>h2+*{margin-top:0}.prose ul,.prose ol{margin:0;padding-left:20px;display:grid;gap:6px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:24px;width:min(660px,100% - 32px);max-height:86vh}dialog::backdrop{background:#0b1620aa}.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0 18px}.choices .btn{white-space:normal;text-align:left;line-height:1.3;min-height:48px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:9px;padding:11px 18px;display:flex;gap:16px;align-items:center;width:max-content;max-width:min(620px,100% - 32px);box-shadow:0 8px 30px #0004;z-index:9}#toast button{all:unset;cursor:pointer;text-decoration:underline;font-weight:600}#toast button:focus-visible{outline:2px solid}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}.seg button{border:0;background:none;padding:8px 14px;cursor:pointer;font-size:14.5px}.seg button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}header .wrap{padding-top:10px;gap:2px 16px;justify-content:space-between}nav{gap:0;order:3;flex-basis:100%;overflow-x:auto}nav a{padding-inline:5px;font-size:14px}h1{font-size:25px}.card{padding:16px}
+ .cmp{padding:0}.cmp table,.cmp thead,.cmp tbody{display:block}.cmp thead tr{display:block;padding:8px 16px 0}.cmp thead th:not(.strip){display:none}.cmp thead th.strip{display:block;width:100%}.cmp tbody tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:12px 16px;gap:4px 8px}.cmp tbody td{border:0;height:auto;padding:2px 0!important;text-align:left}.cmp td:first-child,.cmp td.strip{grid-column:1/-1;width:auto}.cmp td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft)}.answer{grid-template-columns:1fr}.controls label{width:calc(50% - 7px)}.tor{grid-template-columns:1fr 1fr}.tor span:last-child{grid-column:1/-1;text-align:left}}
+@media print{:root{--ground:#fff;font-size:12px}header nav,#saved,.btn,.controls,#toast,.noprint{display:none!important}.card{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#compare">MB2C Capital</a><nav aria-label="Main"><a href="#compare">Compare</a><a href="#portfolio">Portfolio</a><a href="#assumptions">Assumptions</a><a href="#storage">Save and share</a></nav><a id="saved" href="#storage" role="status"></a></div></header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>This app needs JavaScript. On an iPhone, open it from a web address rather than from the Files app.</noscript>
+<script>/* MB2C engine. No page access and no network: inputs in, numbers out.
+   Rates are percentages (6 = 6%). Money is nominal dollars. Year 0 is today. */
+(() => {
+'use strict';
+const f = (key, label, unit, def, min, max, hint = '') => ({ key, label, unit, def, min, max, hint });
+const pick = (key, label, def, options, hint = '') => ({ key, label, unit: 'pick', def, options, hint });
+const BIG = 1e10;
+const risk = (vol, load, drop, cut) => ['Risk', [
+  f('vol', 'Yearly swing in value', '%', vol, 0, 100, 'One standard deviation. Roughly two years in three land within this much of the expected growth.'),
+  f('load', 'Moves with the stock market', 'x', load, -1, 1, '0 is unrelated, 1 is in lockstep. Used when holdings are combined.'),
+  f('drop', 'Bad case: value falls', '%', drop, 0, 100),
+  f('cut', 'Bad case: income falls', '%', cut, 0, 100)]];
+const basisField = f('basis', 'Tax basis, if you already own it', '$', 0, 0, BIG, 'Leave at 0 for a new purchase. Otherwise enter what you paid plus improvements, less depreciation taken.');
+
+const TYPES = {
+  property: { name: 'Rental property', group: 'Real estate', access: 'Months', fields: [
+    ['Purchase', [
+      f('price', 'Price (or land price)', '$', 300000, 0, BIG, 'If you already own it, use what it is worth today.'),
+      f('works', 'Renovation or construction', '$', 0, 0, BIG),
+      f('fees', 'Closing and other fees', '$', 7500, 0, BIG),
+      f('months', 'Months until rent starts', 'mo', 0, 0, 36),
+      f('carry', 'Holding cost per month until then', '$', 0, 0, BIG, 'Include construction interest, taxes and utilities.'),
+      f('value', 'Market value when ready', '$', 0, 0, BIG, 'Leave at 0 to use price plus works.'),
+      f('sqft', 'Home size', 'sq ft', 0, 0, 1e6, 'Optional. Used for cost per square foot.')]],
+    ['Loan', [f('down', 'Down payment (or current equity)', '%', 25, 0, 100), f('rate', 'Interest rate', '%', 7, 0, 50), f('term', 'Years left on loan', 'yr', 30, 1 / 12, 40)]],
+    ['Rent and running costs', [
+      f('rent', 'Monthly rent', '$', 2600, 0, BIG), f('vacancy', 'Vacancy', '%', 5, 0, 100), f('management', 'Management fee', '%', 8, 0, 100),
+      f('tax', 'Property tax per year', '$', 5400, 0, BIG), f('insurance', 'Insurance per year', '$', 2400, 0, BIG),
+      f('other', 'Repairs, HOA and other per month', '$', 175, 0, BIG)]],
+    ['Growth and sale', [
+      f('growth', 'Rent growth', '%', 2.5, -50, 50), f('inflation', 'Cost growth', '%', 3, -50, 50), f('appreciation', 'Property appreciation', '%', 3, -50, 50),
+      f('selling', 'Selling cost', '%', 6, 0, 100), f('building', 'Share of cost that is building, not land', '%', 80, 0, 100, 'Only the building can be depreciated.'), basisField]],
+    risk(12, .35, 20, 10)],
+    solve: [['price', 'Most you should pay', 0, 5], ['rent', 'Rent you would need', 0, 5], ['appreciation', 'Appreciation you would need', -20, 40]],
+    sens: [['appreciation', 1], ['rent', 0, 10], ['price', 0, 5], ['rate', 1], ['vacancy', 5], ['other', 0, 25]] },
+
+  commercial: { name: 'Commercial property', group: 'Real estate', access: 'Months', fields: [
+    ['Purchase', [f('price', 'Price', '$', 1500000, 0, BIG), f('works', 'Capital improvements', '$', 0, 0, BIG), f('fees', 'Closing and other fees', '$', 30000, 0, BIG)]],
+    ['Loan', [f('down', 'Down payment (or current equity)', '%', 35, 0, 100), f('rate', 'Interest rate', '%', 7, 0, 50), f('term', 'Amortization', 'yr', 25, 1 / 12, 40)]],
+    ['Income', [f('gross', 'Full-occupancy income per year', '$', 190000, 0, BIG, 'Rent plus expense recoveries from tenants.'), f('vacancy', 'Vacancy and credit loss', '%', 7, 0, 100),
+      f('opex', 'Operating expenses per year', '$', 58000, 0, BIG), f('reserve', 'Capital and leasing reserve per year', '$', 8000, 0, BIG)]],
+    ['Growth and sale', [f('growth', 'Income growth', '%', 2.5, -50, 50), f('inflation', 'Expense growth', '%', 3, -50, 50), f('exitCap', 'Cap rate at sale', '%', 8, .5, 50, 'A higher cap rate means a lower sale price.'),
+      f('selling', 'Selling cost', '%', 4, 0, 100), f('building', 'Share of cost that is building, not land', '%', 80, 0, 100), basisField]],
+    risk(14, .5, 25, 15)],
+    solve: [['price', 'Most you should pay', 0, 5], ['exitCap', 'Highest cap rate you can sell at', .5, 40]],
+    sens: [['exitCap', .5], ['gross', 0, 10], ['price', 0, 5], ['rate', 1], ['vacancy', 5]] },
+
+  fund: { name: 'Private real estate or equity fund', group: 'Real estate', access: 'Years', fields: [
+    ['Commitment', [f('amount', 'Amount invested', '$', 100000, 0, BIG), f('entry', 'Up-front fee', '%', 1, 0, 50), f('life', 'Years until the fund returns capital', 'yr', 7, 1, 30),
+      f('haircut', 'Discount if you sell early', '%', 20, 0, 100)]],
+    ['Return before fees', [f('yield', 'Cash distributions', '%', 5, 0, 100), f('growth', 'Growth in asset value', '%', 6, -50, 50), f('shelter', 'Share of distributions sheltered by depreciation', '%', 60, 0, 100, 'Tax is deferred until sale, not avoided.')]],
+    ['Manager terms', [f('fee', 'Yearly management fee', '%', 1.5, 0, 20), f('pref', 'Preferred return to you first', '%', 7, 0, 50), f('promote', 'Manager share of profit above that', '%', 20, 0, 100)]],
+    risk(16, .6, 35, 40)],
+    solve: [['growth', 'Asset growth you would need', -20, 50]], sens: [['growth', 1], ['yield', 1], ['fee', .5], ['promote', 10]] },
+
+  home: { name: 'Home: own vs. rent', group: 'Real estate', access: 'Months', fields: [
+    ['Buying', [f('price', 'Home price', '$', 500000, 0, BIG), f('fees', 'Closing and moving costs', '$', 12500, 0, BIG), f('down', 'Down payment (or current equity)', '%', 20, 0, 100), f('rate', 'Interest rate', '%', 6.5, 0, 50), f('term', 'Years left on loan', 'yr', 30, 1 / 12, 40)]],
+    ['Renting instead', [f('rent', 'Monthly rent for a similar home', '$', 3000, 0, BIG), f('renters', 'Renter’s insurance per year', '$', 300, 0, BIG), f('growth', 'Rent growth', '%', 3, -50, 50)]],
+    ['Costs of owning', [f('tax', 'Property tax per year', '$', 10000, 0, BIG), f('insurance', 'Insurance per year', '$', 3500, 0, BIG), f('upkeep', 'Upkeep per year', '%', 1, 0, 20, 'Percentage of the purchase price, rising with costs.'), f('hoa', 'HOA per month', '$', 0, 0, BIG), f('inflation', 'Cost growth', '%', 3, -50, 50)]],
+    ['Sale', [f('appreciation', 'Home appreciation', '%', 3, -50, 50), f('selling', 'Selling cost', '%', 6, 0, 100), basisField]],
+    risk(12, .35, 20, 10)],
+    solve: [['price', 'Most you should pay', 0, 5], ['rent', 'Rent at which owning wins', 0, 5], ['appreciation', 'Appreciation you would need', -20, 40]],
+    sens: [['appreciation', 1], ['rent', 0, 10], ['price', 0, 5], ['rate', 1], ['upkeep', .5]] },
+
+  stock: { name: 'Stocks or stock fund', group: 'Markets', access: 'Days', fields: [
+    ['Investment', [f('amount', 'Amount', '$', 100000, 0, BIG), f('growth', 'Price growth', '%', 5.7, -50, 50), f('yield', 'Dividend yield', '%', 1.3, 0, 50), f('fee', 'Yearly fund cost', '%', .05, 0, 20),
+      pick('reinvest', 'Dividends', 'yes', [['yes', 'Reinvest'], ['no', 'Take as cash']])]],
+    ['Tax', [f('qualified', 'Share of dividends that are qualified', '%', 95, 0, 100), basisField]], risk(17, .95, 35, 20)],
+    solve: [['growth', 'Price growth you would need', -20, 50]], sens: [['growth', 1], ['yield', .5], ['fee', .5]] },
+
+  bond: { name: 'Bond or bond ladder', group: 'Markets', access: 'Days', bond: true, fields: [
+    ['Bond', [pick('kind', 'Issuer', 'corporate', [['corporate', 'Corporate'], ['treasury', 'U.S. Treasury'], ['muni', 'Municipal, my state'], ['muniOut', 'Municipal, another state']]),
+      f('amount', 'Amount', '$', 100000, 0, BIG), f('price', 'Price per $100 face', '$', 100, 1, 300), f('coupon', 'Coupon', '%', 5, 0, 30), f('years', 'Years to maturity', 'yr', 10, .5, 40),
+      f('loss', 'Expected yearly default loss', '%', .2, 0, 20)]],
+    ['Risk', [f('vol', 'Yearly swing in market yields', 'pts', 1, 0, 10), f('rise', 'Bad case: yields rise', 'pts', 2, 0, 15), f('drop', 'Bad case: principal never repaid', '%', 5, 0, 100)]]],
+    solve: [['price', 'Most you should pay per $100', 1, 300, 'abs'], ['coupon', 'Coupon you would need', 0, 30]], sens: [['price', 0, 2], ['coupon', .5], ['loss', .5]] },
+
+  cash: { name: 'Cash, CD or T-bill', group: 'Markets', access: 'Now', fields: [
+    ['Cash', [f('amount', 'Amount', '$', 50000, 0, BIG), f('yield', 'Yield', '%', 3.5, 0, 50),
+      pick('kind', 'Taxed as', 'bank', [['bank', 'Bank interest or CD'], ['treasury', 'Treasury (no state tax)'], ['muni', 'Municipal money fund']])]],
+    ['Risk', [f('cut', 'Bad case: yield falls', '%', 50, 0, 100)]]],
+    solve: [['yield', 'Yield you would need', 0, 50]], sens: [['yield', 1]] },
+
+  business: { name: 'Private business', group: 'Other assets', access: 'Years', fields: [
+    ['Purchase', [f('price', 'Price for your stake', '$', 400000, 0, BIG), f('fees', 'Deal costs', '$', 15000, 0, BIG), f('down', 'Cash down', '%', 50, 0, 100), f('rate', 'Loan rate', '%', 9.5, 0, 50), f('term', 'Loan term', 'yr', 10, 1 / 12, 40)]],
+    ['Earnings', [f('earnings', 'Your share of yearly profit', '$', 95000, -BIG, BIG, 'After paying a market salary for any work you do.'), f('growth', 'Profit growth', '%', 3, -50, 50), f('payout', 'Share paid out to you', '%', 85, 0, 100)]],
+    ['Sale', [f('multiple', 'Sale price as a multiple of profit', 'x', 4, 0, 100), f('selling', 'Selling cost', '%', 8, 0, 100), basisField]], risk(35, .6, 65, 40)],
+    solve: [['price', 'Most you should pay', 0, 5], ['multiple', 'Sale multiple you would need', 0, 40]], sens: [['earnings', 0, 10], ['multiple', .5], ['price', 0, 5], ['growth', 1]] },
+
+  art: { name: 'Art or collectible', group: 'Other assets', access: 'Months', fields: [
+    ['Purchase', [f('price', 'Hammer or list price', '$', 50000, 0, BIG), f('premium', 'Buyer’s premium', '%', 26, 0, 100, 'Use 0 for something you already own.'), f('salesTax', 'Sales tax', '%', 8.25, 0, 30)]],
+    ['Holding and sale', [f('appreciation', 'Appreciation', '%', 5, -50, 50), f('upkeep', 'Insurance, storage and care per year', '%', 1, 0, 50), f('selling', 'Seller’s commission', '%', 10, 0, 100), basisField]], risk(20, .3, 45, 0)],
+    solve: [['appreciation', 'Appreciation you would need', -20, 60]], sens: [['appreciation', 1], ['premium', 5], ['selling', 5], ['upkeep', .5]] },
+
+  other: { name: 'Gold, land, crypto or other', group: 'Other assets', access: 'Varies', fields: [
+    ['Investment', [f('amount', 'Amount', '$', 25000, 0, BIG), f('entry', 'Cost to buy', '%', 1, 0, 100), f('growth', 'Price growth', '%', 4, -50, 50), f('yield', 'Income', '%', 0, 0, 100), f('fee', 'Yearly holding cost', '%', .4, 0, 50), f('exit', 'Cost to sell', '%', 1, 0, 100)]],
+    ['Tax', [pick('treat', 'Gains taxed as', 'collectible', [['collectible', 'Collectible (gold, coins, wine)'], ['gain', 'Long-term gain (land, crypto)'], ['ordinary', 'Ordinary income']]), basisField]], risk(16, .05, 35, 0)],
+    solve: [['growth', 'Price growth you would need', -20, 60]], sens: [['growth', 1], ['fee', .5], ['exit', 2]] }
+};
+
+const PROFILE = [
+  f('horizon', 'Compare over', 'yr', 10, 3, 30), f('hurdle', 'Return you require, after tax', '%', 6, 0, 50),
+  f('safe', 'Yield on spare cash, before tax', '%', 3.5, 0, 30, 'Income received along the way is assumed to earn this. Shortfalls are funded from it.'),
+  f('inflation', 'Inflation', '%', 2.5, -5, 30),
+  f('ordinary', 'Federal rate on ordinary income', '%', 32, 0, 60), f('gains', 'Federal rate on long-term gains', '%', 15, 0, 40),
+  f('niit', 'Net investment income tax', '%', 3.8, 0, 10, 'Set to 0 if your income is below the threshold.'), f('state', 'State income tax', '%', 0, 0, 20, 'Texas has none.'),
+  pick('filing', 'Filing status', 'joint', [['joint', 'Married filing jointly'], ['single', 'Single']], 'Sets the $500,000 or $250,000 home sale exclusion.'),
+  pick('passive', 'Rental losses', 'carry', [['carry', 'Carry forward (usual)'], ['use', 'Deduct now (active or real estate professional)']])
+];
+
+const all = type => TYPES[type].fields.flatMap(s => s[1]);
+const cleanField = (d, v) => {
+  if (d.unit === 'pick') return d.options.some(o => o[0] === v) ? v : d.def;
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN;
+  return Number.isFinite(n) ? Math.min(d.max, Math.max(d.min, d.key === 'months' || d.key === 'horizon' ? Math.round(n) : n)) : d.def;
+};
+const clean = (defs, o) => Object.fromEntries(defs.map(d => [d.key, cleanField(d, o?.[d.key])]));
+const inputs = (type, o) => clean(all(type), o);
+const profile = o => clean(PROFILE, o);
+
+/* ---------- Loans ---------- */
+const annuity = (j, n) => j ? -Math.expm1(-n * Math.log1p(j)) / j : n;
+const payment = (loan, rate, term) => loan / annuity(rate / 1200, Math.round(term * 12));
+const owed = (loan, rate, term, m) => { const n = Math.round(term * 12), j = rate / 1200; return m >= n ? 0 : m <= 0 ? loan : loan * annuity(j, n - m) / annuity(j, n); };
+
+function rates(p) {
+  if (p.untaxed) return { ord: 0, treasury: 0, muniOut: 0, gain: 0, art: 0, recapture: 0, safe: p.safe / 100 };
+  const extra = p.niit + p.state, r = x => x / 100, ord = r(p.ordinary + extra);
+  return { ord, treasury: r(p.ordinary + p.niit), muniOut: r(p.state), gain: r(p.gains + extra), art: r(Math.min(28, p.ordinary) + extra),
+    recapture: r(Math.min(25, p.ordinary) + extra), safe: p.safe / 100 * (1 - ord) };
+}
+const grow = (g, n) => (1 + g / 100) ** n;
+
+/* Each model returns: invest (cash in today), cash[t], exit[t] (net if sold at
+   the end of year t), value[t], debt[t]. s holds shocks: v and inc multiply
+   value and income, y adds percentage points to bond yields. */
+function realEstate(x, p, s, o) {
+  const H = p.horizon, R = rates(p), base = x.price + x.works, loan = base * (1 - x.down / 100);
+  const invest = base + x.fees + x.months * x.carry - loan, pay = loan ? payment(loan, x.rate, x.term) : 0, n = Math.round(x.term * 12);
+  const kept = x.rent * (1 - x.vacancy / 100) * (1 - x.management / 100), fixed = (x.tax + x.insurance) / 12 + x.other;
+  const basis = x.basis || base + x.fees, depMax = basis * x.building / 100, depMonth = depMax / (o.life * 12);
+  const out = { invest, cash: [0], exit: [], value: [], debt: [], noi: [0], taxes: [0] };
+  let dep = 0, carried = 0;
+  for (let y = 0; y <= H; y++) {
+    const to = 12 * y - x.months, from = Math.max(0, to - 12);
+    if (y) {
+      let noi = 0, service = 0, d = 0;
+      for (let m = from; m < to; m++) {
+        const age = Math.floor(m / 12);
+        noi += kept * grow(x.growth, age) * s.inc[y] - fixed * grow(x.inflation, age);
+        if (m < n) service += pay;
+      }
+      if (to > 0) d = Math.min(depMonth * (to - from), depMax - dep);
+      dep += d;
+      const interest = to > 0 ? service - (owed(loan, x.rate, x.term, from) - owed(loan, x.rate, x.term, to)) : 0;
+      let taxable = noi - interest - d;
+      if (taxable < 0 && p.passive !== 'use') { carried -= taxable; taxable = 0; }
+      else if (taxable > 0) { const used = Math.min(carried, taxable); carried -= used; taxable -= used; }
+      const tax = taxable * R.ord;
+      out.cash.push(noi - service - tax); out.noi.push(noi); out.taxes.push(tax);
+    }
+    if (to < 0) { out.value.push(null); out.debt.push(null); out.exit.push(null); continue; }
+    const value = o.value ? o.value(y) * s.v[y] : (x.value || base) * grow(x.appreciation, to / 12) * s.v[y], debt = owed(loan, x.rate, x.term, to);
+    const net = value * (1 - x.selling / 100), gain = net - (basis - dep), rec = Math.max(0, Math.min(dep, gain));
+    out.value.push(value); out.debt.push(debt);
+    out.exit.push(net - debt - rec * R.recapture - (gain - rec) * R.gain + carried * R.ord);
+  }
+  return out;
+}
+
+const MODELS = {
+  property: (x, p, s) => realEstate(x, p, s, { life: 27.5 }),
+  commercial(x, p, s) {
+    const noi = y => x.gross * (1 - x.vacancy / 100) * grow(x.growth, y) - (x.opex + x.reserve) * grow(x.inflation, y);
+    const first = noi(0), start = x.price ? first / x.price : 0, end = x.exitCap / 100;
+    // The cap rate drifts evenly from today's to the one expected at sale.
+    const value = y => { const c = start > 0 ? start + (end - start) * y / p.horizon : end; return Math.max(0, noi(y) / c); };
+    return realEstate({ ...x, months: 0, carry: 0, rent: x.gross / 12, management: 0, tax: x.opex, insurance: x.reserve, other: 0 }, p, s, { life: 39, value });
+  },
+  home(x, p, s) {
+    const H = p.horizon, R = rates(p), loan = x.price * (1 - x.down / 100), pay = loan ? payment(loan, x.rate, x.term) : 0, n = Math.round(x.term * 12);
+    const out = { invest: x.price + x.fees - loan, cash: [0], exit: [], value: [], debt: [] };
+    for (let y = 0; y <= H; y++) {
+      if (y) {
+        const months = Math.max(0, Math.min(12, n - 12 * (y - 1))), up = grow(x.inflation, y - 1);
+        out.cash.push(x.rent * 12 * grow(x.growth, y - 1) * s.inc[y] + x.renters * up - (x.tax + x.insurance + x.hoa * 12 + x.price * x.upkeep / 100) * up - pay * months);
+      }
+      const value = x.price * grow(x.appreciation, y) * s.v[y], debt = owed(loan, x.rate, x.term, 12 * y), net = value * (1 - x.selling / 100);
+      // An owner who already has a tax basis on file is taken to have met the two-year test.
+      const free = y >= 2 || x.basis ? (p.filing === 'joint' ? 500000 : 250000) : 0;
+      out.value.push(value); out.debt.push(debt);
+      out.exit.push(net - debt - Math.max(0, net - (x.basis || x.price + x.fees) - free) * R.gain);
+    }
+    return out;
+  },
+  fund(x, p, s) {
+    const H = p.horizon, R = rates(p), out = { invest: x.amount, cash: [0], exit: [], value: [], debt: [] };
+    let nav = x.amount * (1 - x.entry / 100), pref = x.amount, basis = x.amount, sheltered = 0;
+    for (let y = 0; y <= H; y++) {
+      let cash = 0;
+      if (y && y <= x.life) {
+        const dist = nav * x.yield / 100 * s.inc[y], shelter = dist * x.shelter / 100;
+        nav *= (1 + x.growth / 100) * (s.v[y] / s.v[y - 1]) * (1 - x.fee / 100);
+        pref = pref * (1 + x.pref / 100) - dist; basis -= shelter; sheltered += shelter;
+        cash = dist - (dist - shelter) * R.ord;
+      }
+      const live = y <= x.life, gross = live ? nav - Math.max(0, nav - Math.max(0, pref)) * x.promote / 100 : 0;
+      const sell = v => { const gain = v - basis, rec = Math.max(0, Math.min(sheltered, gain)); return v - rec * R.recapture - (gain - rec) * R.gain; };
+      if (y && y <= x.life && y + 1 > x.life) { cash += sell(gross); out.value.push(0); out.exit.push(0); }
+      else { out.value.push(gross); out.exit.push(live ? sell(gross * (1 - x.haircut / 100)) : 0); }
+      if (y) out.cash.push(cash);
+      out.debt.push(0);
+    }
+    return out;
+  },
+  stock: (x, p, s) => paper(x, p, s, { entry: 0, exit: 0, gain: rates(p).gain, income: rates(p).gain * x.qualified / 100 + rates(p).ord * (1 - x.qualified / 100), reinvest: x.reinvest === 'yes', inside: true }),
+  other: (x, p, s) => paper(x, p, s, { entry: x.entry, exit: x.exit, gain: { collectible: rates(p).art, gain: rates(p).gain, ordinary: rates(p).ord }[x.treat], income: rates(p).ord, reinvest: false, inside: false }),
+  cash(x, p, s) {
+    const R = rates(p), t = { bank: R.ord, treasury: R.treasury, muni: 0 }[x.kind], out = { invest: x.amount, cash: [0], exit: [x.amount], value: [x.amount], debt: [0] };
+    for (let y = 1; y <= p.horizon; y++) { const v = out.value[y - 1] * (1 + x.yield / 100 * s.inc[y] * (1 - t)); out.value.push(v); out.exit.push(v); out.cash.push(0); out.debt.push(0); }
+    return out;
+  },
+  bond(x, p, s) {
+    const R = rates(p), H = p.horizon, muni = x.kind.startsWith('muni'), t = { corporate: R.ord, treasury: R.treasury, muni: 0, muniOut: R.muniOut }[x.kind];
+    const halves = Math.max(1, Math.round(x.years * 2)), face = x.price ? x.amount / x.price * 100 : 0, y0 = bondYield(x), left = h => (1 - x.loss / 100) ** (h / 2) * s.v[Math.min(H, Math.ceil(h / 2))];
+    // Discounts smaller than a quarter point per full year count as capital gain.
+    const discount = 100 - x.price, minor = discount < .25 * Math.floor(x.years), out = { invest: x.amount, cash: [0], exit: [], value: [], debt: [] };
+    // A premium is written off evenly; a discount accrues evenly.
+    const book = h => x.price < 100 ? x.price : x.price - (x.price - 100) * h / halves;
+    const tax = (price, h) => {
+      const gain = price - book(h); if (gain <= 0) return gain * R.gain;
+      const accrued = discount > 0 && !minor ? Math.min(gain, discount * h / halves) : 0;
+      return accrued * R.ord + (gain - accrued) * R.gain;
+    };
+    for (let y = 0; y <= H; y++) {
+      const from = Math.min(halves, 2 * Math.max(0, y - 1)), to = Math.min(halves, 2 * y); let cash = 0;
+      for (let h = from + 1; y && h <= to; h++) {
+        const c = x.coupon / 2, off = !muni && x.price > 100 ? (x.price - 100) / halves : 0;
+        cash += face / 100 * left(h) * (c - Math.max(0, c - off) * t);
+      }
+      if (y && from < halves && to === halves) { const paid = 100 * left(halves); cash += face / 100 * (paid - tax(paid, halves)); }
+      if (to >= halves) { out.value.push(0); out.exit.push(0); }
+      else { const q = priceAt(x.coupon, y0 + s.y[y], halves - to) * left(to); out.value.push(face * q / 100); out.exit.push(face / 100 * (q - tax(q, to))); }
+      if (y) out.cash.push(cash);
+      out.debt.push(0);
+    }
+    return out;
+  },
+  business(x, p, s) {
+    const R = rates(p), loan = x.price * (1 - x.down / 100), pay = loan ? payment(loan, x.rate, x.term) : 0, n = Math.round(x.term * 12), out = { invest: x.price + x.fees - loan, cash: [0], exit: [], value: [], debt: [] };
+    const start = x.earnings > 0 ? x.price / x.earnings : x.multiple, basis = x.basis || x.price + x.fees;
+    for (let y = 0; y <= p.horizon; y++) {
+      const debt = owed(loan, x.rate, x.term, 12 * y);
+      if (y) {
+        const e = x.earnings * grow(x.growth, y - 1) * s.inc[y], service = pay * Math.max(0, Math.min(12, n - 12 * (y - 1))), interest = service - (owed(loan, x.rate, x.term, 12 * (y - 1)) - debt);
+        out.cash.push((e > 0 ? e * x.payout / 100 : e) - service - Math.max(0, e - interest) * R.ord);
+      }
+      const m = start + (x.multiple - start) * y / p.horizon, value = Math.max(0, x.earnings * grow(x.growth, y) * m * s.v[y]), net = value * (1 - x.selling / 100);
+      out.value.push(value); out.debt.push(debt); out.exit.push(net - debt - (net - basis) * R.gain);
+    }
+    return out;
+  },
+  art(x, p, s) {
+    const R = rates(p), invest = x.price * (1 + x.premium / 100) * (1 + x.salesTax / 100), out = { invest, cash: [0], exit: [], value: [], debt: [] };
+    for (let y = 0; y <= p.horizon; y++) {
+      const value = x.price * grow(x.appreciation, y) * s.v[y], net = value * (1 - x.selling / 100);
+      if (y) out.cash.push(-out.value[y - 1] * x.upkeep / 100);
+      out.value.push(value); out.debt.push(0); out.exit.push(net - Math.max(0, net - (x.basis || invest)) * R.art);
+    }
+    return out;
+  }
+};
+// Losses on personal collectibles are generally not deductible, so art gets no tax benefit for one.
+function paper(x, p, s, o) {
+  let v = x.amount * (1 - o.entry / 100), basis = x.basis || x.amount; const out = { invest: x.amount, cash: [0], exit: [], value: [], debt: [] };
+  for (let y = 0; y <= p.horizon; y++) {
+    if (y) {
+      const income = v * x.yield / 100 * s.inc[y] * (1 - o.income), cost = v * x.fee / 100;
+      v *= (1 + x.growth / 100) * (s.v[y] / s.v[y - 1]) * (o.inside ? 1 - x.fee / 100 : 1);
+      if (o.reinvest) { v += income; basis += income; }
+      out.cash.push((o.reinvest ? 0 : income) - (o.inside ? 0 : cost));
+    }
+    const net = v * (1 - o.exit / 100);
+    out.value.push(v); out.debt.push(0); out.exit.push(net - (net - basis) * o.gain);
+  }
+  return out;
+}
+function priceAt(coupon, y, halves) { const j = Math.max(-.9, y / 200); return coupon / 2 * annuity(j, halves) + 100 * (1 + j) ** -halves; }
+function bondYield(x) { const h = Math.max(1, Math.round(x.years * 2)); return bisect(y => priceAt(x.coupon, y, h) - x.price, -50, 200); }
+
+/* ---------- Common yardstick ---------- */
+function bisect(fn, lo, hi) {
+  let a = fn(lo), b = fn(hi);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a * b > 0) return null;
+  if (a === 0) return lo; if (b === 0) return hi;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2, c = fn(m); if (a * c <= 0) hi = m; else { lo = m; a = c; } }
+  return (lo + hi) / 2;
+}
+const calm = H => ({ v: Array(H + 1).fill(1), inc: Array(H + 1).fill(1), y: Array(H + 1).fill(0) });
+const run = (type, x, p, s = calm(p.horizon)) => MODELS[type](x, p, s);
+
+/* Income earns the spare-cash rate and shortfalls are funded from it. That gives one
+   return per investment on equal terms, unlike IRR, which assumes income is
+   reinvested at the investment's own rate. */
+function flows(r, p, H = p.horizon) {
+  const k = 1 + rates(p).safe; let put = Math.max(0, r.invest), got = Math.max(0, -r.invest) * k ** H;
+  if (r.exit[H] == null) return null;
+  const add = (c, t) => { if (c < 0) put -= c / k ** t; else got += c * k ** (H - t); };
+  for (let t = 1; t <= H; t++) add(r.cash[t], t);
+  add(r.exit[H], H);
+  return { put, got };
+}
+const annual = (w, H) => !w || w.put < 1e-6 ? null : w.got <= 0 ? -100 : ((w.got / w.put) ** (1 / H) - 1) * 100;
+const yardstick = (r, p, H = p.horizon) => annual(flows(r, p, H), H);
+function irr(r, H) {
+  if (r.exit[H] == null) return null;
+  const npv = i => { let v = -r.invest; for (let t = 1; t <= H; t++) v += (r.cash[t] + (t === H ? r.exit[H] : 0)) / (1 + i / 100) ** t; return v; };
+  return bisect(npv, -99, 1000);
+}
+function npv(r, p, H = p.horizon) { if (r.exit[H] == null) return null; const k = 1 + p.hurdle / 100; let v = -r.invest; for (let t = 1; t <= H; t++) v += r.cash[t] / k ** t; return v + r.exit[H] / k ** H; }
+function badCase(type, x, p) {
+  const s = calm(p.horizon);
+  for (let y = 1; y <= p.horizon; y++) { s.v[y] = 1 - (x.drop || 0) / 100; s.inc[y] = 1 - (x.cut || 0) / 100; s.y[y] = x.rise || 0; }
+  return s;
+}
+
+/* ---------- Simulation: same random years for every holding, so results compare and combine ---------- */
+const PATHS = 2000, YEARS = 30;
+function random(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function normals(seed) { const u = random(seed), a = new Float64Array(PATHS * (YEARS + 1)); for (let i = 0; i < a.length; i++) a[i] = Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u()); return a; }
+const market = normals(11), yields = normals(22);
+const hash = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+function simulate(id, type, x, p) {
+  const H = p.horizon, own = normals(hash(id)), side = normals(hash(id + '/income')), put = new Float64Array(PATHS), got = new Float64Array(PATHS), bond = TYPES[type].bond;
+  const sd = (x.vol || 0) / 100, load = x.load || 0, rest = Math.sqrt(1 - load * load), sdi = sd / 4;
+  for (let i = 0; i < PATHS; i++) {
+    const s = calm(H);
+    for (let y = 1; y <= H; y++) {
+      const k = i * (YEARS + 1) + y;
+      if (bond) s.y[y] = s.y[y - 1] + (x.vol || 0) * yields[k];
+      else { s.v[y] = s.v[y - 1] * Math.exp(sd * (load * market[k] + rest * own[k]) - sd * sd / 2); s.inc[y] = Math.exp(sdi * side[k] - sdi * sdi / 2); }
+    }
+    const w = flows(run(type, x, p, s), p); if (!w) return null;
+    put[i] = w.put; got[i] = w.got;
+  }
+  return { put, got };
+}
+function spread(sim, p) {
+  if (!sim) return null;
+  const a = Array.from(sim.put, (v, i) => annual({ put: v, got: sim.got[i] }, p.horizon)); if (a.includes(null)) return null;
+  a.sort((m, n) => m - n);
+  const q = z => a[Math.round(z * (a.length - 1))], share = t => a.filter(v => v >= t).length / a.length * 100;
+  return { low: q(.1), mid: q(.5), high: q(.9), beat: share(p.hurdle), loss: 100 - share(0) };
+}
+
+function analyze(item, p) {
+  const { type } = item, x = inputs(type, item.x), H = p.horizon, r = run(type, x, p), bad = run(type, x, p, badCase(type, x, p));
+  const w = flows(r, p), sim = simulate(item.id, type, x, p), k = 1 + rates(p).safe, ret = annual(w, H);
+  const years = []; let bank = 0, bankBad = 0;
+  for (let y = 0; y <= H; y++) {
+    bank = bank * k + r.cash[y]; bankBad = bankBad * k + bad.cash[y];
+    years.push({ year: y, cash: r.cash[y], value: r.value[y], debt: r.debt[y], exit: r.exit[y], total: r.exit[y] == null ? null : r.exit[y] + bank, bad: bad.exit[y] == null ? null : bad.exit[y] + bankBad,
+      target: r.invest * (1 + p.hurdle / 100) ** y, ret: y ? yardstick(r, p, y) : null });
+  }
+  return { type, x, run: r, invest: r.invest, put: w?.put ?? null, ret, bad: yardstick(bad, p), before: yardstick(run(type, x, { ...p, untaxed: true }), { ...p, untaxed: true }), irr: irr(r, H), npv: npv(r, p),
+    real: ret == null ? null : ((1 + ret / 100) / (1 + p.inflation / 100) - 1) * 100, grows: ret == null ? null : 100000 * Math.max(0, 1 + ret / 100) ** H,
+    years, sim, spread: spread(sim, p), facts: facts(type, x, p, r) };
+}
+
+/* ---------- Limits and sensitivity ---------- */
+function solve(type, raw, p) {
+  const x = inputs(type, raw);
+  return TYPES[type].solve.map(([key, label, lo, hi, mode]) => {
+    const money = all(type).find(d => d.key === key).unit === '$' && mode !== 'abs';
+    // Rent and price are searched up to five times today's figure.
+    const top = money ? hi * Math.max(x[key], 1000) : hi, low = money ? Math.max(1, x[key] * .02) : lo;
+    const v = bisect(n => { const a = yardstick(run(type, { ...x, [key]: n }, p), p); return a == null ? NaN : a - p.hurdle; }, low, top);
+    return { key, label, value: v, now: x[key], unit: all(type).find(d => d.key === key).unit };
+  }).concat(type === 'property' && x.works > 0 ? (() => {
+    const v = bisect(n => { const a = yardstick(run(type, { ...x, works: n }, p), p); return a == null ? NaN : a - p.hurdle; }, 0, x.works * 5);
+    const rows = [{ key: 'works', label: 'Most you should spend on construction', value: v, now: x.works, unit: '$' }];
+    if (x.sqft && v != null) rows.push({ key: 'sqft', label: 'Highest builder quote per sq ft', value: v / x.sqft, now: x.works / x.sqft, unit: '$' });
+    return rows;
+  })() : []);
+}
+function sensitivity(type, raw, p) {
+  const x = inputs(type, raw), defs = all(type);
+  return TYPES[type].sens.filter(([k]) => x[k] || k === 'appreciation' || k === 'growth').map(([key, step, pct]) => {
+    const d = defs.find(z => z.key === key), move = pct ? Math.abs(x[key]) * pct / 100 : step, at = n => yardstick(run(type, { ...x, [key]: Math.min(d.max, Math.max(d.min, n)) }, p), p);
+    return { key, label: d.label, step: pct ? pct + '%' : step + (d.unit === '%' || d.unit === 'pts' ? ' pts' : d.unit), down: at(x[key] - move), up: at(x[key] + move) };
+  }).filter(r => r.down != null && r.up != null).sort((a, b) => Math.abs(b.up - b.down) - Math.abs(a.up - a.down));
+}
+function facts(type, x, p, r) {
+  const R = rates(p), out = [], add = (label, value, fmt, hint) => out.push({ label, value, fmt, hint });
+  if (type === 'property' || type === 'commercial') {
+    const c = type === 'commercial', noi = c ? x.gross * (1 - x.vacancy / 100) - x.opex - x.reserve : 12 * (x.rent * (1 - x.vacancy / 100) * (1 - x.management / 100) - (x.tax + x.insurance) / 12 - x.other);
+    const base = x.price + x.works, loan = base * (1 - x.down / 100), pay = loan ? payment(loan, x.rate, x.term) * 12 : 0, worth = c ? x.price : x.value || base;
+    add('Monthly cash flow before tax', (noi - pay) / 12, 'money', 'First full year, after loan payments.');
+    add('Cap rate', worth ? noi / worth * 100 : null, 'pct', 'Yearly income before loan payments, divided by market value.');
+    add('Debt coverage', pay ? noi / pay : null, 'x', 'Income divided by loan payments. Lenders often want at least 1.2×.');
+    add('Cash-on-cash', r.invest > 0 ? (noi - pay) / r.invest * 100 : null, 'pct', 'First-year cash flow divided by cash invested.');
+    if (!c) { const keep = (1 - x.vacancy / 100) * (1 - x.management / 100); add('Break-even rent', keep ? ((x.tax + x.insurance) / 12 + x.other + pay / 12) / keep : null, 'money', 'Monthly rent that covers every cost and the loan.');
+      if (x.sqft && x.works) add('Construction per sq ft', x.works / x.sqft, 'money'); }
+  }
+  if (type === 'home') { const loan = x.price * (1 - x.down / 100), pay = loan ? payment(loan, x.rate, x.term) : 0, own = pay + (x.tax + x.insurance + x.price * x.upkeep / 100) / 12 + x.hoa;
+    add('Monthly cost to own', own, 'money', 'Includes loan principal, which builds equity.'); add('Monthly cost to rent', x.rent + x.renters / 12, 'money'); add('Price-to-rent', x.rent ? x.price / x.rent / 12 : null, 'x', 'Home price divided by a year of rent.'); }
+  if (type === 'bond') { const y = bondYield(x), t = { corporate: R.ord, treasury: R.treasury, muni: 0, muniOut: R.muniOut }[x.kind];
+    // Tax applies to coupon income here; the headline return also taxes any discount.
+    const net = y - x.coupon / x.price * 100 * t; add('Yield to maturity', y, 'pct'); add('Yield after tax', net, 'pct', 'Approximate. Before expected default losses.'); add('Taxable-equivalent yield', net / (1 - R.ord), 'pct', 'What a fully taxable bond would have to yield to match.'); }
+  if (type === 'business') { add('Price-to-profit', x.earnings > 0 ? x.price / x.earnings : null, 'x'); add('First-year cash after tax and debt', r.cash[1], 'money'); }
+  if (type === 'art') { const cost = r.invest, back = x.price * (1 - x.selling / 100); add('Lost if sold tomorrow', cost ? (1 - back / cost) * 100 : null, 'pct', 'Premium, tax and commission before any price change.'); }
+  if (type === 'fund') add('Fees you pay first', x.entry + x.fee, 'pct', 'Up-front fee plus the first year’s management fee.');
+  if (type === 'cash') { const t = { bank: R.ord, treasury: R.treasury, muni: 0 }[x.kind]; add('Yield after tax', x.yield * (1 - t), 'pct'); }
+  if (type === 'stock') add('Dividend income in year one', x.amount * x.yield / 100, 'money');
+  return out;
+}
+
+// Rent avoided by owning a home counts toward its return but is not money received.
+function portfolio(list, p) {
+  const H = p.horizon; let assets = 0, debt = 0, income = 0, ready = 0; const groups = new Map(), access = new Map(), put = new Float64Array(PATHS), got = new Float64Array(PATHS), total = { put: 0, got: 0 }, bad = { put: 0, got: 0 }; let ok = list.length > 0;
+  for (const a of list) {
+    const v = a.run.value[0] ?? a.x.price + (a.x.works || 0), d = a.run.debt[0] ?? v * (1 - a.x.down / 100), t = TYPES[a.type];
+    assets += v; debt += d; income += a.run.cash[1] - (a.type === "home" ? a.x.rent * 12 + a.x.renters : 0); if (t.access === 'Now' || t.access === 'Days') ready += v - d;
+    groups.set(t.name, (groups.get(t.name) || 0) + v); access.set(t.access, (access.get(t.access) || 0) + v - d);
+    const w = flows(a.run, p), b = flows(run(a.type, a.x, p, badCase(a.type, a.x, p)), p);
+    if (!w || !b || !a.sim) { ok = false; continue; }
+    total.put += w.put; total.got += w.got; bad.put += b.put; bad.got += b.got;
+    for (let i = 0; i < PATHS; i++) { put[i] += a.sim.put[i]; got[i] += a.sim.got[i]; }
+  }
+  return { assets, debt, equity: assets - debt, income, ready, groups: [...groups].sort((a, b) => b[1] - a[1]), access: [...access], ret: ok ? annual(total, H) : null, bad: ok ? annual(bad, H) : null, spread: ok ? spread({ put, got }, p) : null };
+}
+
+globalThis.Engine = Object.freeze({ TYPES, PROFILE, all, inputs, profile, cleanField, payment, owed, rates, run, calm, flows, yardstick, irr, npv, bondYield, priceAt, analyze, solve, sensitivity, portfolio, PATHS });
+})();
+/* Dallas-area starting points carried over from v1.6, dated as shown. Asking prices and rents, not appraisals.
+   "check" holds v1.6 results that the test suite compares against. */
+globalThis.MARKETS = [
+{"key":"75228","name":"Dallas, TX 75228","note":"Check creek setbacks, flood exposure and the buildable footprint.","sources":[["Home price",334828,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/zipcode/75228/housing-market"],["Monthly rent",2150,"Redfin · median of 9 asking rents for 3-bedroom houses · sampled Dec 27, 2026","https://www.redfin.com/zipcode/75228/houses-for-rent"],["Lot ask",93000,"11624 Drummond Dr · 0.276 ac · Dec 2, 2026","https://www.homes.com/property/11624-drummond-dr-dallas-tx/x9db0462rkzjl/"],["Construction per sq ft",220,"Fin Home · DFW semi-custom illustration · Mar 21, 2026","https://finhomecontracting.com/blog/home-building/cost-per-square-foot-to-build-a-house-in-dfw-2026/"],["Mortgage rate (%)",7.625,"Home Loan Enterprise · Harris County investment example · Dec 24, 2026","https://www.hlemortgage.com/mortgage-rates/texas/investment-property"]],"scenarios":[{"value":334828,"rent":2150,"tax":7366,"insurance":3013,"other":167,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":334828,"works":0,"fees":8371,"months":1,"carry":1674},{"value":334828,"rent":2150,"tax":7366,"insurance":3013,"other":167,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":93000,"works":396000,"fees":56325,"months":10,"carry":1996}],"check":[{"cash":77010.59999999998,"income":[0,-11536.03,-12511.89,-12434.344,-12359.064,-12286.21,-12215.949,-12148.453,-12083.904,-12022.488,-11964.402],"sale":[null,54842.991,63836.438,73162.1,82838.653,92886.097,103325.854,114180.885,125475.8,137236.992,149492.768]},{"cash":174085,"income":[0,-3843.412,-23047.221,-22968.081,-22891.092,-22816.408,-22744.192,-22674.611,-22607.84,-22544.063,-22483.467],"sale":[null,-74853.112,-64973.711,-54686.556,-43966.895,-32788.17,-21121.876,-8937.415,3798.071,17119.873,31065.907]}]},
+{"key":"75040","name":"Garland, TX 75040","note":"Verify the individual lot boundaries and any shared easements.","sources":[["Home price",299846,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/zipcode/75040/housing-market"],["Monthly rent",2130,"Redfin · median of 7 asking rents for 3-bedroom houses · sampled Dec 27, 2026","https://www.redfin.com/zipcode/75040/houses-for-rent"],["Lot ask",100000,"1320 W Avenue E · 0.15 ac · Nov 26, 2026","https://www.coldwellbanker.com/tx/garland/1320-w-avenue-e/lid-P00800000GlqE3TXqP3HsgCptmTxM6JD5NJIJLMx"],["Construction per sq ft",220,"Fin Home · DFW semi-custom illustration · Mar 21, 2026","https://finhomecontracting.com/blog/home-building/cost-per-square-foot-to-build-a-house-in-dfw-2026/"],["Mortgage rate (%)",7.625,"Home Loan Enterprise · Harris County investment example · Dec 24, 2026","https://www.hlemortgage.com/mortgage-rates/texas/investment-property"]],"scenarios":[{"value":299846,"rent":2130,"tax":6597,"insurance":2699,"other":150,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":299846,"works":0,"fees":7496,"months":1,"carry":1499},{"value":299846,"rent":2130,"tax":6597,"insurance":2699,"other":150,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":100000,"works":396000,"fees":56500,"months":10,"carry":2038}],"check":[{"cash":68964.19999999998,"income":[0,-8369.676,-9026.139,-8913.194,-8801.409,-8690.912,-8581.834,-8474.312,-8368.488,-8264.514,-8162.544],"sale":[null,49113.131,57166.965,65518.305,74183.876,83181.587,92530.625,102251.549,112366.4,122898.811,133874.134]},{"cash":176080,"income":[0,-3743.145,-22439.882,-22326.149,-22213.486,-22102.015,-21991.865,-21883.167,-21776.06,-21670.69,-21567.206],"sale":[null,-113436.768,-104166.187,-94497.02,-84404.46,-73861.876,-62840.667,-51310.115,-39237.217,-26586.506,-13319.866]}]},
+{"key":"75069","name":"McKinney, TX 75069","note":"Verify utility capacity and tap fees. One unusually high rent makes the sample mean unreliable.","sources":[["Home price",448769,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/zipcode/75069/housing-market"],["Monthly rent",2225,"Redfin · median of 6 asking rents for 3-bedroom houses · sampled Dec 27, 2026","https://www.redfin.com/zipcode/75069/houses-for-rent"],["Lot ask",198900,"808 Green St · 0.256 ac · Dec 9, 2026","https://www.redfin.com/TX/McKinney/808-Green-St-75069/home/32178366"],["Construction per sq ft",220,"Fin Home · DFW semi-custom illustration · Mar 21, 2026","https://finhomecontracting.com/blog/home-building/cost-per-square-foot-to-build-a-house-in-dfw-2026/"],["Mortgage rate (%)",7.625,"Home Loan Enterprise · Harris County investment example · Dec 24, 2026","https://www.hlemortgage.com/mortgage-rates/texas/investment-property"]],"scenarios":[{"value":448769,"rent":2225,"tax":9873,"insurance":4039,"other":224,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":448769,"works":0,"fees":11219,"months":1,"carry":2244},{"value":448769,"rent":2225,"tax":9873,"insurance":4039,"other":224,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":198900,"works":396000,"fees":58973,"months":10,"carry":2631}],"check":[{"cash":103216.79999999999,"income":[0,-21777.475,-23785.923,-23822.345,-23864.613,-23912.997,-23967.777,-24029.244,-24097.699,-24173.456,-24256.838],"sale":[null,73505.902,85559.793,98058.951,111028.407,124494.967,138487.344,153036.31,168174.852,183938.343,200364.724]},{"cash":204263,"income":[0,-5614.431,-33691.798,-33724.016,-33761.884,-33805.664,-33855.629,-33912.063,-33975.258,-34045.519,-34123.162],"sale":[null,-51991.471,-39191.1,-25879.042,-12024.87,2404.044,17442.701,33128.659,49502.23,66606.694,84488.527]}]},
+{"key":"75074","name":"Plano, TX 75074","note":"Removed Oct 31, 2026. Replace this historical asking price with evidence for a comparable available parcel.","sources":[["Home price",384802,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/zipcode/75074/housing-market"],["Monthly rent",2250,"Redfin · median of 10 asking rents for 3-bedroom houses · sampled Dec 27, 2026","https://www.redfin.com/zipcode/75074/houses-for-rent"],["Lot ask",310000,"3505 Calaveras Way · 0.208 ac · Jul 30, 2026 · removed Oct 31, 2026","https://www.redfin.com/TX/Plano/3505-Calaveras-Way-75074/home/171303389"],["Construction per sq ft",220,"Fin Home · DFW semi-custom illustration · Mar 21, 2026","https://finhomecontracting.com/blog/home-building/cost-per-square-foot-to-build-a-house-in-dfw-2026/"],["Mortgage rate (%)",7.625,"Home Loan Enterprise · Harris County investment example · Dec 24, 2026","https://www.hlemortgage.com/mortgage-rates/texas/investment-property"]],"scenarios":[{"value":384802,"rent":2250,"tax":8466,"insurance":3463,"other":192,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":384802,"works":0,"fees":9620,"months":1,"carry":1924},{"value":384802,"rent":2250,"tax":8466,"insurance":3463,"other":192,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":310000,"works":396000,"fees":61750,"months":10,"carry":3298}],"check":[{"cash":88504.39999999997,"income":[0,-15383.136,-16740.381,-16698.5,-16660.17,-16625.591,-16594.976,-16568.542,-16546.518,-16529.139,-16516.652],"sale":[null,63028.458,73364.202,84081.745,95202.55,106749.602,118747.522,131222.696,144203.409,157719.99,171804.975]},{"cash":235930,"income":[0,-6434.405,-38598.934,-38554.526,-38513.521,-38476.115,-38442.514,-38412.931,-38387.585,-38366.708,-38350.536],"sale":[null,-201070.165,-188666.654,-175711.643,-162170.14,-148004.559,-133174.523,-117636.643,-101344.285,-84247.318,-66291.841]}]},
+{"key":"76112","name":"Fort Worth, TX 76112","note":"Reduced from $130,000. Check grading, setbacks and utility access on this larger lot.","sources":[["Home price",229782,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/zipcode/76112/housing-market"],["Monthly rent",1799,"Redfin · median of 9 asking rents for 3-bedroom houses · sampled Dec 27, 2026","https://www.redfin.com/zipcode/76112/houses-for-rent"],["Lot ask",120000,"2821 Milam St · 0.45 ac · reduced Dec 10, 2026","https://www.redfin.com/TX/Fort-Worth/2821-Milam-St-76112/home/31074004"],["Construction per sq ft",220,"Fin Home · DFW semi-custom illustration · Mar 21, 2026","https://finhomecontracting.com/blog/home-building/cost-per-square-foot-to-build-a-house-in-dfw-2026/"],["Mortgage rate (%)",7.625,"Home Loan Enterprise · Harris County investment example · Dec 24, 2026","https://www.hlemortgage.com/mortgage-rates/texas/investment-property"]],"scenarios":[{"value":229782,"rent":1799,"tax":5055,"insurance":2068,"other":115,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":229782,"works":0,"fees":5745,"months":1,"carry":1149},{"value":229782,"rent":1799,"tax":5055,"insurance":2068,"other":115,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":20,"rate":7.625,"price":120000,"works":396000,"fees":57000,"months":10,"carry":2158}],"check":[{"cash":52850.399999999994,"income":[0,-4810.998,-5136.282,-5014.11,-4892.117,-4770.383,-4648.994,-4528.043,-4407.622,-4287.831,-4168.774],"sale":[null,37637.032,43808.954,50208.864,56849.581,63744.827,70909.307,78358.776,86110.123,94181.462,102592.218]},{"cash":181780,"income":[0,-4116.06,-24675.981,-24553.73,-24431.598,-24309.664,-24188.011,-24066.727,-23945.902,-23825.632,-23706.018],"sale":[null,-195491.42,-187396.637,-178918.188,-170030.887,-160707.658,-150919.396,-140634.799,-129820.204,-118439.402,-106453.433]}]},
+{"key":"hp-tx","name":"Highland Park, TX","note":"Use the land listing for 4312 Fairfax. The proposed house at this address has a separate asking price. Check builder terms and site preparation costs.","sources":[["Home price",4176970,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/city/8649/TX/Highland-Park/housing-market"],["Monthly rent",16500,"Realtor.com · median of 6 asking rents for 4-bedroom houses · sampled Dec 27, 2026","https://www.realtor.com/apartments/Highland-Park_TX/type-single-family-home"],["Lot ask",3500000,"4312 Fairfax Ave · 0.213 ac · Sep 18, 2026","https://www.compass.com/homedetails/4312-Fairfax-Ave-Highland-Park-TX-75205/2197259122800152097_lid/"],["Construction per sq ft",500,"Tom Hughes · Highland Park $400–$600 midpoint · Jul 31, 2026","https://www.tomhughesdallas.com/blog/build-from-scratch-in-highland-park"],["Mortgage rate (%)",7.375,"LendingStreet · Houston rental example · checked Dec 27, 2026","https://lendingstreet.io/jumbo-dscr-loans-houston-tx.html"]],"scenarios":[{"value":4176970,"rent":16500,"tax":91893,"insurance":37593,"other":2088,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":30,"rate":7.375,"price":4176970,"works":0,"fees":104424,"months":1,"carry":20885},{"value":4176970,"rent":16500,"tax":91893,"insurance":37593,"other":2088,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":30,"rate":7.375,"price":3500000,"works":1750000,"fees":192500,"months":10,"carry":23219}],"check":[{"cash":1378400,"income":[0,-205172.062,-224901.352,-226140.617,-227452.305,-228839.293,-230304.559,-231851.186,-233482.362,-235201.386,-237011.672],"sale":[null,1099635.595,1209145.906,1322509.639,1439930.757,1561626.983,1687830.815,1818790.616,1954771.788,2096058.03,2242952.701]},{"cash":1999690.0000000005,"income":[0,-47679.623,-286273.61,-287460.475,-288717.671,-290048.003,-291454.374,-292939.788,-294507.352,-296160.283,-297901.909],"sale":[null,269941.823,383870.8,502056.683,624735.547,752159.702,884598.9,1022341.628,1165696.498,1314993.75,1470586.859]}]},
+{"key":"up-tx","name":"University Park, TX","note":"This unusually expensive lot overlooks a golf course. Its asking price alone exceeds twice the city median home price. Replace it with a comparable parcel and verify rent beyond these two listings.","sources":[["Home price",2323315,"Redfin · median for all home types, three months through Nov 2026","https://www.redfin.com/city/18904/TX/University-Park/housing-market"],["Monthly rent",9750,"Realtor.com · median of 2 asking rents for 4-bedroom houses · sampled Dec 27, 2026","https://www.realtor.com/apartments/University-Park_TX/type-single-family-home"],["Lot ask",6450000,"6009 Saint Andrews Dr · 0.41 ac · reduced Nov 24, 2026","https://www.har.com/homedetail/6009-saint-andrews-dr-dallas-tx-75205/1735440"],["Construction per sq ft",500,"Tom Hughes · Highland Park $400–$600 midpoint used for University Park · Jul 31, 2026","https://www.tomhughesdallas.com/blog/build-from-scratch-in-highland-park"],["Mortgage rate (%)",7.375,"LendingStreet · Houston rental example · checked Dec 27, 2026","https://lendingstreet.io/jumbo-dscr-loans-houston-tx.html"]],"scenarios":[{"value":2323315,"rent":9750,"tax":51113,"insurance":20910,"other":1162,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":30,"rate":7.375,"price":2323315,"works":0,"fees":58083,"months":1,"carry":11617},{"value":2323315,"rent":9750,"tax":51113,"insurance":20910,"other":1162,"vacancy":5,"management":8,"growth":2,"appreciation":2,"inflation":3,"term":30,"selling":6,"down":30,"rate":7.375,"price":6450000,"works":1750000,"fees":266250,"months":10,"carry":38706}],"check":[{"cash":766694.5,"income":[0,-108625.09,-118989.461,-119556.739,-120161.862,-120806.382,-121491.905,-122220.095,-122992.675,-123811.426,-124678.193],"sale":[null,611639.507,672551.352,735606.548,800918.543,868608.439,938805.557,1011648.042,1087283.513,1165869.772,1247575.552]},{"cash":3113310,"income":[0,-76574.34,-459535.017,-460074.945,-460651.59,-461266.465,-461921.135,-462617.221,-463356.401,-464140.411,-464971.051],"sale":[null,-3540101.93,-3441390.225,-3337614.328,-3228437.208,-3113497.106,-2992405.67,-2864745.946,-2730070.215,-2587897.669,-2437711.905]}]},
+];
+/* Portfolio document: checking, merging, v1.6 import, encryption, GitHub. */
+(() => {
+'use strict';
+const { TYPES, inputs, profile, PROFILE, payment } = Engine;
+const STATUS = ['idea', 'owned', 'passed'], CALLS = ['Note', 'Buy', 'Hold', 'Investigate', 'Pass', 'Sell'];
+const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), b => (b % 36).toString(36)).join('') + Date.now().toString(36);
+const text = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+const time = v => Number.isFinite(v) && v >= 0 ? v : 0;
+const link = v => /^https?:\/\//i.test(v) ? text(v, 2000) : '';
+const object = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const list = v => Array.isArray(v) ? v.filter(object) : [];
+const safeId = v => typeof v === 'string' && /^[\w-]{1,60}$/.test(v) && !['__proto__', 'constructor', 'prototype'].includes(v);
+
+function item(o) {
+  if (!object(o) || !Object.hasOwn(TYPES, o.type)) return null;
+  return { id: safeId(o.id) ? o.id : uid(), type: o.type, name: text(o.name, 120) || TYPES[o.type].name, status: STATUS.includes(o.status) ? o.status : 'idea', example: o.example === true,
+    x: inputs(o.type, o.x), notes: text(o.notes, 20000), sources: list(o.sources).slice(0, 50).map(s => ({ label: text(s.label, 300), url: link(s.url) })),
+    journal: list(o.journal).slice(0, 500).map(j => ({ id: safeId(j.id) ? j.id : uid(), at: time(j.at), who: text(j.who, 80), call: CALLS.includes(j.call) ? j.call : 'Note', max: Number.isFinite(j.max) ? j.max : null, text: text(j.text, 5000), ret: Number.isFinite(j.ret) ? j.ret : null })),
+    updated: time(o.updated) };
+}
+function read(o) {
+  if (!object(o) || o.app !== 'mb2c' || o.version !== 2) throw Error('This is not an MB2C portfolio file.');
+  const gone = {}; if (object(o.gone)) for (const [k, v] of Object.entries(o.gone)) if (safeId(k)) gone[k] = time(v);
+  return { app: 'mb2c', version: 2, profile: profile(o.profile), profileAt: time(o.profileAt), items: list(o.items).slice(0, 1000).map(item).filter(Boolean), gone, reviewed: o.reviewed === true };
+}
+const blank = () => ({ app: 'mb2c', version: 2, profile: profile({}), profileAt: 0, items: [], gone: {}, reviewed: false });
+
+/* The newest edit of each investment wins. Notes from both copies are kept. */
+function merge(a, b) {
+  const gone = { ...a.gone }; for (const [k, v] of Object.entries(b.gone)) gone[k] = Math.max(gone[k] || 0, v);
+  const map = new Map(a.items.map(i => [i.id, i]));
+  for (const i of b.items) {
+    const j = map.get(i.id); if (!j) { map.set(i.id, i); continue; }
+    const win = i.updated > j.updated ? i : j, notes = new Map([...i.journal, ...j.journal].map(n => [n.id, n]));
+    map.set(i.id, { ...win, journal: [...notes.values()].sort((m, n) => m.at - n.at) });
+  }
+  const p = b.profileAt > a.profileAt ? b : a;
+  return { app: 'mb2c', version: 2, profile: p.profile, profileAt: p.profileAt, items: [...map.values()].filter(i => !(gone[i.id] >= i.updated)), gone, reviewed: a.reviewed || b.reviewed };
+}
+
+/* ---------- v1.6 files ---------- */
+const make = (type, name, x, extra = {}) => item({ id: uid(), type, name, x, updated: Date.now(), ...extra });
+function legacy(o) {
+  const notes = [];
+  if (object(o) && o.version === 1 && Array.isArray(o.scenarios) && o.scenarios.length === 2) {
+    const [buy, build] = o.scenarios;
+    return { notes, items: [make('property', 'Buy: ' + text(o.name, 85), buy), make('property', 'Build: ' + text(o.name, 85), { ...build, sqft: o.homeSize || 0 })] };
+  }
+  if (!object(o) || o.version !== 16 || !Array.isArray(o.deal)) return null;
+  const items = [], n = v => Number(v) || 0;
+  for (const row of Array.isArray(o.assets) ? o.assets : []) {
+    if (!Array.isArray(row) || !(n(row[2]) > 0)) continue;
+    const [name, kind] = row, value = n(row[2]), debt = n(row[3]), income = n(row[4]), pct = income / value * 100;
+    let made;
+    if (kind === 'Property') {
+      // v1.6 stored one income figure after the loan, so rebuild a rent that reproduces it.
+      const pay = debt ? payment(debt, 7, 30) : 0;
+      made = make('property', name, { price: value, fees: 0, down: (1 - debt / value) * 100, rent: Math.max(0, income / 12 + pay), vacancy: 0, management: 0, tax: 0, insurance: 0, other: Math.max(0, -(income / 12 + pay)) }, { notes: 'Imported from v1.6, which stored only yearly income after the loan (' + Math.round(income) + '). Rent here is a stand-in that assumes a 7%, 30-year loan. Replace the rent, costs and loan terms with real figures.' });
+    } else {
+      const [type, x] = { Cash: ['cash', { amount: value, yield: pct }], Stocks: ['stock', { amount: value, yield: pct }], Bonds: ['bond', { amount: value, coupon: pct }], Art: ['art', { price: value, premium: 0, salesTax: 0, upkeep: Math.max(0, -pct) }] }[kind] || ['other', { amount: value, entry: 0, yield: Math.max(0, pct), fee: Math.max(0, -pct) }];
+      made = make(type, name, x, { notes: 'Imported from v1.6.' + (debt ? ' It had debt of ' + Math.round(debt) + ', which this type does not include.' : '') });
+      if (debt) notes.push((name || kind) + ' had debt that could not be carried over. It is recorded in the notes.');
+    }
+    made.status = 'owned'; items.push(made);
+  }
+  const d = o.deal;
+  if (n(d[1]) > 0) {
+    const labels = ['Source and date', 'Comparable rents', 'Supply and job trends', 'Rental rights and restrictions', 'Unverified assumptions'];
+    items.push(make('property', d[0] || 'v1.6 rental case', { price: n(d[1]), fees: 0, down: (1 - n(d[2]) / n(d[1])) * 100, rent: n(d[3]), other: n(d[4]), tax: 0, insurance: 0, management: 0, vacancy: n(d[5]), rate: n(d[6]), term: n(d[7]) || 30, drop: n(d[10]) },
+      { notes: [...(Array.isArray(o.research) ? o.research : []).map((v, i) => typeof v === 'string' && v.trim() ? labels[i] + ': ' + v : ''), 'Monthly expenses from v1.6 are entered as one figure under repairs, HOA and other.'].filter(Boolean).join('\n\n'),
+        journal: (Array.isArray(o.logs) ? o.logs : []).filter(l => typeof l === 'string').map(l => ({ at: 0, who: 'v1.6 journal', call: 'Note', text: l })) }));
+  } else if (Array.isArray(o.logs) && o.logs.length) notes.push('The v1.6 decision journal was not imported because the file has no rental case to attach it to. Keep the old file.');
+  return { items, notes };
+}
+
+/* ---------- Encryption (AES-256-GCM, key from passphrase) ---------- */
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode(...u8.subarray(i, i + 32768)); return btoa(s); };
+const un64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+const ROUNDS = 600000;
+async function key(pass, salt) {
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ROUNDS }, raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function pack(doc, pass) {
+  const plain = JSON.stringify(doc, null, 1); if (!pass) return plain;
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(pass, salt), new TextEncoder().encode(plain));
+  return JSON.stringify({ app: 'mb2c-locked', version: 2, salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(data)) });
+}
+/* ask(wrong) returns a passphrase, or null to cancel. */
+async function unpack(str, pass, ask) {
+  let o; try { o = JSON.parse(str); } catch { throw Error('That file could not be read. Choose an MB2C .json file.'); }
+  if (o?.app !== 'mb2c-locked') return { raw: o, pass: null };
+  let wrong = false, attempt = pass;
+  for (;;) {
+    attempt ||= await ask(wrong); if (!attempt) throw Error('Cancelled. The file is still locked.');
+    try { const bytes = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(o.iv) }, await key(attempt, un64(o.salt)), un64(o.data)); return { raw: JSON.parse(new TextDecoder().decode(bytes)), pass: attempt }; }
+    catch { wrong = true; attempt = null; }
+  }
+}
+
+/* ---------- GitHub contents API ---------- */
+function github({ repo, path, token }) {
+  const call = async (url, opt = {}) => {
+    let r; try { r = await fetch('https://api.github.com/repos/' + repo + url, { ...opt, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' } }); }
+    catch { throw Error('Could not reach GitHub. Check your connection; your work is still saved on this device.'); }
+    if (r.status === 401) throw Error('GitHub did not accept the token. It may have expired.');
+    if (r.status === 403) throw Error('The token cannot do that. Give it “Contents: read and write” for this repository.');
+    return r;
+  };
+  const file = '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+  return {
+    async info() { const r = await call(''); if (r.status === 404) throw Error('GitHub cannot find ' + repo + '. Check the name and that the token covers it.'); if (!r.ok) throw Error('GitHub returned error ' + r.status + '.'); return r.json(); },
+    async get() { const r = await call(file); if (r.status === 404) return null; if (!r.ok) throw Error('GitHub returned error ' + r.status + '.'); const o = await r.json(); if (!o.content) throw Error('The file on GitHub is empty or larger than 1 MB.'); return { sha: o.sha, text: new TextDecoder().decode(un64(o.content)) }; },
+    async put(str, sha) { const r = await call(file, { method: 'PUT', body: JSON.stringify({ message: 'Update portfolio', content: b64(new TextEncoder().encode(str)), ...(sha ? { sha } : {}) }) }); if (r.status === 409 || r.status === 422) return null; if (!r.ok) throw Error('GitHub returned error ' + r.status + '.'); return (await r.json()).content.sha; }
+  };
+}
+
+/* ---------- Illustrative examples ---------- */
+const EXAMPLES = [
+  ['property', 'Example: rental house', {}], ['commercial', 'Example: small retail strip', {}], ['fund', 'Example: apartment fund', {}], ['home', 'Example: own our home vs. rent', {}],
+  ['stock', 'Example: U.S. stock index fund', {}], ['bond', 'Example: corporate bond', {}], ['bond', 'Example: in-state municipal bond', { kind: 'muni', coupon: 4, loss: .05 }], ['cash', 'Example: Treasury bills', { kind: 'treasury' }],
+  ['art', 'Example: painting at auction', {}], ['other', 'Example: gold', {}], ['business', 'Example: local service business', {}]
+];
+const examples = () => EXAMPLES.map(([type, name, x], i) => item({ id: 'ex-' + i, type, name, x, example: true, updated: 1 }));
+globalThis.Store = Object.freeze({ STATUS, CALLS, uid, item, read, blank, merge, legacy, pack, unpack, github, examples, make });
+})();
+/* Pages, charts and saving. All user text goes through h``, which escapes it. */
+(() => {
+'use strict';
+const E = Engine, S = Store, $ = (q, n = document) => n.querySelector(q), $$ = (q, n = document) => [...n.querySelectorAll(q)];
+class Raw { constructor(s) { this.s = s; } }
+const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const out = v => v instanceof Raw ? v.s : Array.isArray(v) ? v.map(out).join('') : v == null || v === false ? '' : esc(v);
+const h = (t, ...v) => new Raw(t.map((s, i) => s + (i < v.length ? out(v[i]) : '')).join(''));
+const flag = (on, s) => new Raw(on ? s : '');
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const compact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
+const money = v => v == null ? '—' : usd.format(Math.abs(v) < .5 ? 0 : v).replace('-', '−');
+const pct = (v, d = 1) => v == null ? '—' : ((Math.abs(v) < .5 / 10 ** d ? 0 : v).toFixed(d) + '%').replace('-', '−');
+const goal = () => pct(doc.profile.hurdle, doc.profile.hurdle % 1 ? 1 : 0);
+const fmt = (v, u) => v == null ? '—' : u === '$' || u === 'money' ? money(v) : u === '%' || u === 'pct' ? pct(v) : v.toFixed(2) + '×';
+const points = v => { const t = Math.abs(v).toFixed(1); return t + (t === '1.0' ? ' point' : ' points'); };
+const LABEL = { idea: 'Considering', owned: 'Owned', passed: 'Passed' };
+const debounce = (fn, ms = 120) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
+
+/* ---------- State ---------- */
+const KEY = 'mb2c-capital-v2', LINK = 'mb2c-capital-github';
+let doc, sort = { key: 'ret', up: false }, filter = { group: '', status: '' }, trial = '';
+let storageOK = true, pending = 0, linked = null, handle = null, pass = null, fileTimer, dirtyFile = false;
+const stored = (area, k) => { try { return JSON.parse(globalThis[area].getItem(k)); } catch { return null; } };
+const fresh = () => ({ ...S.blank(), items: S.examples() });
+try { const saved = localStorage.getItem(KEY); doc = saved ? S.read(JSON.parse(saved)) : fresh(); }
+catch {
+  // Never overwrite a saved copy that could not be read: set it aside first.
+  doc = fresh();
+  try { const broken = localStorage.getItem(KEY); if (broken) localStorage.setItem(KEY + '-unreadable', broken); } catch { storageOK = false; }
+}
+linked = stored('sessionStorage', LINK) || stored('localStorage', LINK);
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(doc)); storageOK = true; } catch { storageOK = false; } }
+function changed(it) {
+  if (it) { it.updated = Date.now(); it.example = false; }
+  pending++; persist();
+  if (handle) { dirtyFile = true; clearTimeout(fileTimer); fileTimer = setTimeout(autosave, 1800); }
+  status();
+}
+const autosave = () => syncFile().catch(e => toast(e.message));
+/* Swap in a merged document but keep the same item objects, because an open page is editing them. */
+function adopt(next) {
+  const mine = new Map(doc.items.map(i => [i.id, i]));
+  next.items = next.items.map(i => mine.has(i.id) ? Object.assign(mine.get(i.id), i) : i);
+  doc = next; persist();
+}
+function status() {
+  const n = $('#saved'); n.classList.toggle('warn', !storageOK);
+  n.textContent = !storageOK ? 'Not saved: this browser blocks storage. Download a copy.' : handle ? (dirtyFile ? 'Saving to ' : 'Saved to ') + handle.name
+    : linked ? (pending ? 'Changes not yet sent to GitHub' : 'Saved here, linked to GitHub') : 'Saved in this browser';
+}
+const cache = new Map();
+function analyze(it) {
+  const k = it.id + JSON.stringify([it.type, it.x, doc.profile]);
+  if (!cache.has(k)) { if (cache.size > 200) cache.clear(); cache.set(k, E.analyze(it, doc.profile)); }
+  return cache.get(k);
+}
+const find = id => doc.items.find(i => i.id === id);
+let toastTimer;
+function toast(msg, action, run) {
+  const n = $('#toast'); n.innerHTML = h`<span>${msg}</span>${action && h`<button>${action}</button>`}`.s; n.hidden = false;
+  if (action) $('button', n).onclick = () => { n.hidden = true; run(); };
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { n.hidden = true; }, action ? 9000 : 6500);
+}
+function dialog(body, setup) {
+  const d = $('#dialog');
+  return new Promise(done => { d.innerHTML = body.s; d.returnValue = ''; d.onclose = () => done(d.returnValue || null); setup?.(d); d.showModal(); });
+}
+
+/* ---------- Charts ---------- */
+const nice = span => { const p = 10 ** Math.floor(Math.log10(span)), m = span / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+function scale(list) {
+  let lo = 0, hi = doc.profile.hurdle;
+  for (const a of list) if (a.spread) { lo = Math.min(lo, a.spread.low, a.ret); hi = Math.max(hi, a.spread.high, a.ret); }
+  lo = Math.max(lo, -25) - 2; hi = Math.min(hi, 30) + 2;
+  return { lo, hi, x: v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) };
+}
+function strip(a, sc, tall = 60) {
+  const r = a.spread, y = tall / 2, need = sc.x(doc.profile.hurdle), zero = sc.x(0);
+  const say = a.ret == null ? 'No result' : `Expected ${pct(a.ret)} a year.` + (r ? ` Eight times in ten between ${pct(r.low)} and ${pct(r.high)}, middle ${pct(r.mid)}.` : '');
+  return h`<svg role="img" aria-label="${say}" height="${tall}"><title>${say}</title><rect width="100%" height="100%" fill="transparent"/>
+  <line x1="${zero}%" x2="${zero}%" y1="0" y2="${tall}" stroke="var(--line)"/><line x1="${need}%" x2="${need}%" y1="0" y2="${tall}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  ${r && h`<rect x="${sc.x(r.low)}%" width="${Math.max(.6, sc.x(r.high) - sc.x(r.low))}%" y="${y - 6}" height="12" rx="4" fill="var(--data-soft)"/><line x1="${sc.x(r.mid)}%" x2="${sc.x(r.mid)}%" y1="${y - 6}" y2="${y + 6}" stroke="var(--data)" stroke-width="2"/>`}
+  ${a.ret != null && h`<circle cx="${sc.x(a.ret)}%" cy="${y}" r="6" fill="var(--data)" stroke="var(--card)" stroke-width="2"/>`}</svg>`;
+}
+function axis(sc) {
+  const step = nice((sc.hi - sc.lo) / 5), t = []; for (let v = Math.ceil(sc.lo / step) * step; v <= sc.hi; v += step) t.push(v);
+  return h`<svg height="34" aria-hidden="true">${t.map(v => sc.x(v) > 3 && sc.x(v) < 97 && h`<text x="${sc.x(v)}%" y="29" text-anchor="middle" font-size="12" fill="var(--soft)">${pct(v, 0)}</text>`)}<text x="${sc.x(doc.profile.hurdle)}%" y="12" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">You need ${goal()}</text></svg>`;
+}
+const stripKey = h`<div class="legend"><span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="var(--data)"/></svg>Expected return if your assumptions hold</span><span><i style="background:var(--data-soft)"></i>Where 8 of 10 simulated outcomes land</span><span><svg width="4" height="14"><line x1="2" x2="2" y1="0" y2="14" stroke="var(--data)" stroke-width="2"/></svg>Middle outcome</span></div>`;
+function wealth(node, a) {
+  const pts = a.years, W = Math.max(280, node.clientWidth), H = 270, L = 62, Rr = 14, T = 12, B = 30, last = pts.length - 1;
+  const sets = [['Your assumptions', 'total', 'var(--data)', ''], ['Bad case', 'bad', 'var(--alt)', ''], ['Your required return', 'target', 'var(--mute)', '5 4']];
+  const vals = pts.flatMap(p => sets.map(s => p[s[1]])).filter(v => v != null);
+  let lo = Math.min(0, ...vals), hi = Math.max(...vals, 1); const step = nice((hi - lo) / 4); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const X = i => L + i * (W - L - Rr) / last, Y = v => T + (hi - v) / (hi - lo) * (H - T - B), ticks = []; for (let v = lo; v <= hi + step / 2; v += step) ticks.push(v);
+  const path = k => { let pen = false; return pts.map((p, i) => { if (p[k] == null) { pen = false; return ''; } const c = (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[k]).toFixed(1); pen = true; return c; }).join(''); };
+  const every = Math.ceil(pts.length / (W < 480 ? 6 : 11));
+  node.innerHTML = h`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="After-tax wealth by year. The same figures are in the year-by-year table." tabindex="0">
+  ${ticks.map(v => h`<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${compact.format(v)}</text>`)}
+  ${pts.map((p, i) => i % every === 0 && h`<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--soft)">${i || 'Today'}</text>`)}
+  ${sets.map(s => h`<path d="${path(s[1])}" fill="none" stroke="${s[2]}" stroke-width="2" stroke-dasharray="${s[3]}" stroke-linejoin="round"/>`)}<line class="hair" y1="${T}" y2="${H - B}" stroke="var(--ink)" style="display:none"/></svg><div class="tip" hidden></div>
+  <div class="legend" style="padding-inline:0">${sets.map(s => h`<span><svg width="20" height="8"><line x1="0" x2="20" y1="4" y2="4" stroke="${s[2]}" stroke-width="2" stroke-dasharray="${s[3]}"/></svg>${s[0]}</span>`)}</div>`.s;
+  const svg = $('svg', node), tip = $('.tip', node), hair = $('.hair', node); let at = last;
+  const show = i => {
+    at = Math.max(0, Math.min(last, i)); const p = pts[at], x = X(at); hair.setAttribute('x1', x); hair.setAttribute('x2', x); hair.style.display = ''; tip.hidden = false;
+    tip.innerHTML = h`${at ? 'Year ' + at : 'Today'}${sets.map(s => h`<div>${s[0]} <b>${money(p[s[1]])}</b></div>`)}`.s;
+    tip.style.left = Math.max(0, x > W / 2 ? x - tip.offsetWidth - 12 : x + 12) + 'px';
+  }, hide = () => { hair.style.display = 'none'; tip.hidden = true; };
+  svg.onpointermove = svg.onpointerdown = e => { const b = svg.getBoundingClientRect(); show(Math.round(((e.clientX - b.left) * W / b.width - L) / ((W - L - Rr) / last))); };
+  svg.onpointerleave = hide; svg.onblur = hide; svg.onfocus = () => show(at);
+  svg.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(at + d); } };
+}
+const bars = rows => {
+  const top = Math.max(...rows.map(r => r[1]), 1), sum = rows.reduce((a, r) => a + r[1], 0);
+  return h`<div class="bars">${rows.map(([k, v]) => h`<span>${k}</span><div><div class="bar" style="width:${Math.max(0, v / top * 100)}%"></div></div><span>${money(v)} <span class="soft">${pct(sum ? v / sum * 100 : 0, 0)}</span></span>`)}</div>`;
+};
+
+/* ---------- Fields ---------- */
+const field = (d, v, scope) => {
+  const id = scope + '-' + d.key;
+  return h`<div class="f"><label for="${id}">${d.label}</label>${d.unit === 'pick'
+    ? h`<select id="${id}" data-k="${d.key}">${d.options.map(o => h`<option value="${o[0]}" ${flag(o[0] === v, 'selected')}>${o[1]}</option>`)}</select>`
+    : h`<span class="unit ${d.unit === '$' ? 'pre' : ''}"><input id="${id}" data-k="${d.key}" type="number" inputmode="decimal" step="any" min="${d.min}" max="${d.max}" value="${+v.toFixed(4)}"><i>${d.unit}</i></span>`}${d.hint && h`<small>${d.hint}</small>`}</div>`;
+};
+function bind(node, defs, target, done) {
+  for (const n of $$('[data-k]', node)) {
+    const d = defs.find(z => z.key === n.dataset.k);
+    n.oninput = () => {
+      if (d.unit !== 'pick') {
+        const v = n.valueAsNumber;
+        if (!(Number.isFinite(v) && v >= d.min && v <= d.max)) { n.setAttribute('aria-invalid', 'true'); return; }
+        n.removeAttribute('aria-invalid');
+      }
+      target()[d.key] = E.cleanField(d, d.unit === 'pick' ? n.value : n.valueAsNumber); done();
+    };
+    n.onchange = () => {
+      if (!n.hasAttribute('aria-invalid')) return;
+      toast(`${d.label} must be between ${d.min.toLocaleString('en-US', { maximumFractionDigits: 2 })} and ${d.max.toLocaleString('en-US')}. The last valid number was kept.`);
+      n.value = target()[d.key]; n.removeAttribute('aria-invalid');
+    };
+  }
+}
+
+/* ---------- Compare ---------- */
+const main = $('#main');
+function compare() {
+  const p = doc.profile;
+  main.innerHTML = h`<div class="top"><div><h1 id="lead"></h1><p>Every investment is measured the same way: after tax, over the same years, on the cash you put in.</p></div><button class="btn main" id="add">Add investment</button></div>
+  ${doc.items.some(i => i.example) && h`<div class="note"><span>These are made-up examples to show how it works. Edit one to make it yours, or clear them and start fresh.</span><button class="btn" id="clear">Clear examples</button></div>`}
+  ${!doc.reviewed && h`<div class="note"><span>Returns use placeholder tax rates (32% federal, 15% gains, no state tax). Set yours before relying on a ranking.</span><a class="btn" href="#assumptions">Set tax rates</a></div>`}
+  <div class="controls"><label>Compare over<span class="unit"><input data-k="horizon" type="number" min="3" max="30" value="${p.horizon}"><i>yr</i></span></label><label>Return you need, after tax<span class="unit"><input data-k="hurdle" type="number" step="any" min="0" max="50" value="${p.hurdle}"><i>%</i></span></label>
+  <label>Asset type<select id="group"><option value="">All types</option>${[...new Set(Object.values(E.TYPES).map(t => t.group))].map(g => h`<option ${flag(filter.group === g, 'selected')}>${g}</option>`)}</select></label>
+  <label>Status<select id="stat"><option value="">Considering and owned</option>${S.STATUS.map(s => h`<option value="${s}" ${flag(filter.status === s, 'selected')}>${LABEL[s]}</option>`)}</select></label></div>
+  <section class="card cmp" id="table" aria-label="Comparison"></section>`.s;
+  $('#add').onclick = addDialog;
+  if ($('#clear')) $('#clear').onclick = () => {
+    const before = doc.items, gone = { ...doc.gone };
+    for (const i of doc.items) if (i.example) doc.gone[i.id] = Date.now();
+    doc.items = doc.items.filter(i => !i.example); changed(); route();
+    toast('Examples cleared.', 'Undo', () => { doc.items = before; doc.gone = gone; changed(); route(); });
+  };
+  const draw = debounce(table, 80);
+  bind($('.controls'), E.PROFILE, () => doc.profile, () => { doc.profileAt = Date.now(); changed(); draw(); });
+  $('#group').onchange = e => { filter.group = e.target.value; table(); };
+  $('#stat').onchange = e => { filter.status = e.target.value; table(); };
+  table();
+}
+const COLS = [['name', 'Investment'], ['ret', 'Return after tax'], ['beat', 'Chance of reaching it'], ['bad', 'Bad case'], ['grows', '$100,000 becomes'], ['invest', 'Cash needed']];
+function table() {
+  if (!$('#table')) return;
+  const p = doc.profile, shown = i => (!filter.group || E.TYPES[i.type].group === filter.group) && (filter.status ? i.status === filter.status : i.status !== 'passed');
+  const rows = doc.items.filter(shown).map(i => ({ i, a: analyze(i) }));
+  const val = r => (sort.key === 'name' ? r.i.name.toLowerCase() : sort.key === 'beat' ? r.a.spread?.beat : r.a[sort.key]) ?? -1e9;
+  rows.sort((m, n) => { const a = val(m), b = val(n); return (a < b ? -1 : a > b ? 1 : 0) * (sort.up ? 1 : -1); });
+  const reach = rows.filter(r => r.a.ret != null && r.a.ret >= p.hurdle).length, sc = scale(rows.map(r => r.a));
+  $('#lead').textContent = rows.length ? `${reach} of ${rows.length} reach your ${goal()} over ${p.horizon} years` : 'Compare any investment on equal terms';
+  const head = ([k, l]) => h`<th scope="col" ${flag(sort.key === k, `aria-sort="${sort.up ? 'ascending' : 'descending'}"`)}><button data-sort="${k}">${l}${sort.key === k ? (sort.up ? ' ↑' : ' ↓') : ''}</button></th>`;
+  $('#table').innerHTML = !rows.length ? '<div style="padding:36px 22px"><h2>Nothing to compare here yet</h2><p class="soft">Add an investment, or change the filters above.</p></div>' : h`<table><thead><tr>${head(COLS[0])}<th scope="col" class="strip" aria-label="Range of yearly returns">${axis(sc)}</th>${COLS.slice(1).map(head)}</tr></thead><tbody>${rows.map(({ i, a }) => h`<tr><td><a href="#item/${i.id}">${i.name}</a><div class="soft small">${E.TYPES[i.type].name}${i.status !== 'idea' && ', ' + LABEL[i.status].toLowerCase()}</div></td><td class="strip">${strip(a, sc)}</td>
+  <td data-l="After tax"><span class="ret">${pct(a.ret)}</span></td><td data-l="Chance">${a.spread ? pct(a.spread.beat, 0) : '—'}</td><td data-l="Bad case">${pct(a.bad)}</td><td data-l="$100,000 becomes">${money(a.grows)}</td><td data-l="Cash needed">${money(a.invest)}</td></tr>`)}</tbody></table>${stripKey}`.s;
+  for (const b of $$('[data-sort]')) b.onclick = () => { const k = b.dataset.sort; sort = { key: k, up: sort.key === k ? !sort.up : k === 'name' }; table(); $(`[data-sort=${k}]`).focus(); };
+}
+async function addDialog() {
+  const groups = [...new Set(Object.values(E.TYPES).map(t => t.group))];
+  const choice = await dialog(h`<form method="dialog"><h2>What do you want to evaluate?</h2>${groups.map(g => h`<h3 style="margin-top:16px">${g}</h3><div class="choices">${Object.entries(E.TYPES).filter(([, t]) => t.group === g).map(([k, t]) => h`<button class="btn" value="new:${k}">${t.name}</button>`)}</div>`)}
+  <details><summary>Start from a Dallas-area market in v1.6</summary><p class="soft small">Adds a buy case and a build case with the dated sources from your old file. Asking prices go stale, so check them first.</p><div class="choices">${MARKETS.map(m => h`<button class="btn" value="market:${m.key}">${m.name}</button>`)}</div></details><button class="btn" value="">Cancel</button></form>`);
+  if (!choice) return;
+  const [kind, k] = choice.split(':');
+  if (kind === 'new') { const it = S.make(k, 'New ' + E.TYPES[k].name.toLowerCase(), {}); doc.items.push(it); changed(it); location.hash = 'item/' + it.id; return; }
+  const m = MARKETS.find(z => z.key === k), sources = m.sources.map(s => ({ label: `${s[0]}: ${s[1].toLocaleString('en-US')}. ${s[2]}`, url: s[3] }));
+  ['Buy: ', 'Build: '].forEach((t, n) => { const it = S.make('property', t + m.name, m.scenarios[n], { sources, notes: 'Carried over from v1.6, not rechecked. ' + m.note }); doc.items.push(it); changed(it); });
+  route(); toast('Added a buy case and a build case for ' + m.name + '.');
+}
+
+/* ---------- One investment ---------- */
+function detail(id) {
+  const it = find(id); if (!it) { location.replace('#compare'); return; }
+  const t = E.TYPES[it.type], defs = E.all(it.type);
+  main.innerHTML = h`<div class="top"><div style="flex:1;min-width:260px"><a href="#compare" class="small">All investments</a><input class="name" id="name" aria-label="Name" maxlength="120" value="${it.name}"><p class="small">${t.name}</p></div><div class="row"><div class="seg" role="group" aria-label="Status">${S.STATUS.map(s => h`<button data-s="${s}" aria-pressed="${it.status === s}">${LABEL[s]}</button>`)}</div><button class="btn" id="copy">Duplicate</button><button class="btn" id="share">Share this one</button><button class="btn danger" id="del">Delete</button></div></div>
+  <div class="split"><section class="card inputs" id="inputs" aria-label="Assumptions">${t.fields.map(([name, fs], i) => h`<details ${flag(i < 3 && innerWidth > 900, 'open')}><summary>${name}</summary><div class="fields">${fs.map(d => field(d, it.x[d.key], 'x'))}</div></details>`)}</section>
+  <div class="stack"><div class="stack" id="results"></div>
+  <section class="card"><h2>Evidence</h2><label for="notes">Why you believe these numbers, and what still needs checking</label><textarea id="notes" maxlength="20000">${it.notes}</textarea><div id="sources" style="margin-top:12px"></div><form class="form noprint" id="srcform" style="margin-top:12px"><label>Source<input name="label" maxlength="300" required placeholder="Lease comps, June"></label><label>Web address (optional)<input name="url" maxlength="2000" inputmode="url"></label><button class="btn">Add source</button></form></section>
+  <section class="card"><h2>Decisions and family views</h2><p class="soft small">Each entry keeps the expected return at the time, so you can look back at what you knew.</p><form class="form noprint" id="logform" style="margin:12px 0 16px"><label>Name<input name="who" maxlength="80" required></label><label>View<select name="call">${S.CALLS.map(c => h`<option>${c}</option>`)}</select></label><label>Highest price (optional)<input name="max" type="number" min="0" step="any"></label><label class="wide">Reason, and the strongest argument against<textarea name="text" maxlength="5000" required></textarea></label><button class="btn main">Record</button></form><ul class="log" id="log"></ul></section></div></div>`.s;
+  const redraw = debounce(() => { if (location.hash === '#item/' + id && find(id)) draw(it); });
+  bind($('#inputs'), defs, () => it.x, () => { changed(it); redraw(); });
+  $('#name').oninput = e => { it.name = e.target.value.trim() || t.name; changed(it); };
+  $('#notes').oninput = e => { it.notes = e.target.value; changed(it); };
+  for (const b of $$('[data-s]')) b.onclick = () => { it.status = b.dataset.s; changed(it); for (const c of $$('[data-s]')) c.setAttribute('aria-pressed', c === b); };
+  $('#copy').onclick = () => { const c = S.make(it.type, it.name + ' (copy)', it.x, { notes: it.notes, sources: it.sources }); doc.items.push(c); changed(c); location.hash = 'item/' + c.id; toast('Duplicated. Change what differs, then compare the two.'); };
+  $('#share').onclick = () => { download(JSON.stringify({ ...S.blank(), profile: doc.profile, items: [it] }, null, 1), slug(it.name) + '.json'); toast('Saved a file with this investment, its notes and your tax and return assumptions. Nothing else from your portfolio is in it.'); };
+  $('#del').onclick = () => {
+    const was = doc.gone[id]; doc.items = doc.items.filter(i => i.id !== id); doc.gone[id] = Date.now(); changed(); location.hash = 'compare';
+    toast(`Deleted “${it.name}”.`, 'Undo', () => { if (was) doc.gone[id] = was; else delete doc.gone[id]; doc.items.push(it); changed(it); route(); });
+  };
+  const src = () => {
+    $('#sources').innerHTML = it.sources.length ? h`<ul class="log">${it.sources.map((s, i) => h`<li><div class="row"><span>${s.url ? h`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label || s.url}</a>` : s.label}</span><button class="btn quiet noprint" data-rm="${i}" aria-label="Remove source ${s.label}">Remove</button></div></li>`)}</ul>`.s : '';
+    for (const b of $$('[data-rm]')) b.onclick = () => { it.sources.splice(+b.dataset.rm, 1); changed(it); src(); };
+  };
+  const log = () => { $('#log').innerHTML = [...it.journal].reverse().map(j => h`<li><div class="row"><strong>${j.who}: ${j.call}${j.max != null && ', up to ' + money(j.max)}</strong><span class="soft small">${j.at ? new Date(j.at).toLocaleDateString('en-US', { dateStyle: 'medium' }) : ''}${j.ret != null && ', expected ' + pct(j.ret)}</span></div>${j.text}</li>`.s).join(''); };
+  $('#srcform').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), url = f.get('url').trim();
+    if (url && !/^https?:\/\//i.test(url)) return toast('Web addresses must start with https://');
+    it.sources.push({ label: f.get('label').trim(), url }); e.target.reset(); changed(it); src();
+  };
+  $('#logform').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target), m = f.get('max');
+    it.journal.push({ id: S.uid(), at: Date.now(), who: f.get('who').trim(), call: f.get('call'), max: m ? Number(m) : null, text: f.get('text').trim(), ret: analyze(it).ret });
+    e.target.reset(); changed(it); log();
+  };
+  src(); log(); draw(it);
+}
+function draw(it) {
+  const p = doc.profile, a = analyze(it), gap = a.ret == null ? null : a.ret - p.hurdle, sc = scale([a]), lim = E.solve(it.type, it.x, p), sens = E.sensitivity(it.type, it.x, p), openYears = $('#years')?.open;
+  const best = a.years.slice(1).filter(y => y.ret != null).reduce((m, y) => !m || y.ret > m.ret ? y : m, null);
+  const win = it.type === 'home' ? a.years.find(y => y.ret != null && y.ret >= p.hurdle) : null, exact = it.type === 'bond';
+  const all = sens.flatMap(s => [s.down, s.up]).concat(a.ret ?? 0), lo = Math.min(...all), hi = Math.max(...all), X = v => hi > lo ? (v - lo) / (hi - lo) * 100 : 50;
+  const show = (v, u) => exact && u === '$' ? '$' + v.toFixed(2) : fmt(v, u);
+  $('#results').innerHTML = h`<section class="card"><div class="answer"><div class="big">${pct(a.ret)}</div><p><strong>a year after tax over ${p.horizon} years.</strong> ${gap == null ? 'No cash is invested, so there is no return to measure. Raise the down payment.' : h`<span class="pill ${gap >= 0 ? 'y' : 'n'}">${gap >= 0 ? '✓ Reaches' : '✕ Misses'} your ${goal()}</span> ${Math.abs(gap) < .05 ? 'Right at the line.' : `By ${points(gap)}.`}${it.type === 'home' ? (win ? ` Owning beats renting from year ${win.year}.` : ` Renting and investing the difference at ${goal()} comes out ahead.`) : ''}`}</p></div>
+  <div class="strip" style="margin-top:14px">${axis(sc)}${strip(a, sc, 40)}</div>
+  <dl class="stats line"><div><dt>Chance of reaching ${goal()}</dt><dd>${a.spread ? pct(a.spread.beat, 0) : '—'}</dd></div><div><dt>Chance of losing money</dt><dd>${a.spread ? pct(a.spread.loss, 0) : '—'}</dd></div><div><dt>Bad case, a year</dt><dd>${pct(a.bad)}</dd></div><div><dt>Before tax, a year</dt><dd>${pct(a.before)}</dd></div><div><dt>After tax and inflation</dt><dd>${pct(a.real)}</dd></div><div><dt>Internal rate of return</dt><dd>${pct(a.irr)}</dd></div><div><dt>Cash needed today</dt><dd>${money(a.invest)}</dd></div><div><dt>${a.npv < 0 ? 'Short of your requirement by' : 'Worth above your requirement'}</dt><dd>${money(a.npv == null ? null : Math.abs(a.npv))}</dd><small>In today’s dollars</small></div></dl></section>
+  ${lim.length > 0 && h`<section class="card"><h2>What it takes to reach ${goal()}</h2><dl class="stats" style="margin-top:14px">${lim.map(l => h`<div><dt>${l.label}</dt><dd>${l.value == null ? 'Not reachable' : show(l.value, l.unit)}</dd><small>${l.value == null ? 'No realistic value gets there on its own' : 'You entered ' + show(l.now, l.unit)}</small></div>`)}</dl><p class="soft small" style="margin-top:14px">Each changes one number and holds the rest.</p></section>`}
+  <section class="card"><h2>What you would have after tax if you sold each year</h2><div class="chart" id="chart" style="margin-top:12px"></div><p class="soft small">${best && `The best year to sell on these assumptions is year ${best.year}, at ${pct(best.ret)} a year. `}Includes cash collected along the way.</p>
+  <details id="years" ${flag(openYears, 'open')}><summary>Year by year</summary><div class="scroll"><table class="plain"><thead><tr>${['Year', 'Cash flow after tax', 'Value', 'Debt', 'Net if sold', 'Total wealth', 'Return if sold'].map(c => h`<th scope="col">${c}</th>`)}</tr></thead><tbody>${a.years.map(y => h`<tr><td>${y.year || 'Today'}</td><td>${money(y.year ? y.cash : -a.invest)}</td><td>${money(y.value)}</td><td>${money(y.debt)}</td><td>${money(y.exit)}</td><td>${money(y.total)}</td><td>${pct(y.ret)}</td></tr>`)}</tbody></table></div></details></section>
+  ${sens.length > 0 && a.ret != null && h`<section class="card"><h2>Which assumption matters most</h2><p class="soft small">How far the yearly return moves when each one is off by the amount shown. Longer bars deserve more homework.</p><div style="display:grid;gap:14px;margin-top:16px">${sens.map(s => { const l = Math.min(s.down, s.up), r = Math.max(s.down, s.up); return h`<div class="tor"><span>${s.label} <span class="soft">±${s.step}</span></span><div class="t"><i style="left:${X(l)}%;width:${Math.max(.5, X(r) - X(l))}%"></i><u style="left:${X(a.ret)}%"></u></div><span>${pct(l)} to ${pct(r)}</span></div>`; })}</div></section>`}
+  ${a.facts.length > 0 && h`<section class="card"><h2>Key figures</h2><dl class="stats" style="margin-top:14px">${a.facts.map(f => h`<div><dt>${f.label}</dt><dd>${fmt(f.value, f.fmt)}</dd>${f.hint && h`<small>${f.hint}</small>`}</div>`)}</dl></section>`}`.s;
+  wealth($('#chart'), a);
+}
+
+/* ---------- Portfolio ---------- */
+function portfolioPage() {
+  const p = doc.profile, own = doc.items.filter(i => i.status === 'owned'), ideas = doc.items.filter(i => i.status === 'idea'), list = own.map(analyze), now = E.portfolio(list, p);
+  if (!own.length) { main.innerHTML = '<div class="top"><div><h1>Your portfolio is empty</h1><p>Open an investment and mark it Owned. For something you already hold, enter what it is worth today rather than what you paid, set buying costs to 0, and add your tax basis so gains are taxed correctly.</p></div><a class="btn main" href="#compare">Go to investments</a></div>'; return; }
+  if (!ideas.some(i => i.id === trial)) trial = '';
+  const idea = find(trial), next = idea && E.portfolio([...list, analyze(idea)], p), worth = a => a.run.value[0] ?? a.x.price + (a.x.works || 0);
+  const n = list.map(worth).reduce((m, v, i, all) => v > all[m] ? i : m, 0);
+  const rows = [['Net worth', t => money(t.equity)], ['Expected return, after tax', t => pct(t.ret)], ['Range, 8 of 10 outcomes', t => t.spread ? pct(t.spread.low) + ' to ' + pct(t.spread.high) : '—'], ['Chance of reaching ' + goal(), t => t.spread ? pct(t.spread.beat, 0) : '—'], ['Bad case for everything at once', t => pct(t.bad)], ['First-year cash flow, after tax', t => money(t.income)], ['Available within days', t => money(t.ready)], ['Debt as a share of assets', t => pct(t.assets ? t.debt / t.assets * 100 : 0, 0)]];
+  main.innerHTML = h`<div class="top"><div><h1>${money(now.equity)} net worth across ${own.length} ${own.length === 1 ? 'holding' : 'holdings'}</h1><p>${own[n].name} is the largest at ${pct(worth(list[n]) / now.assets * 100, 0)} of assets. Returns look forward from today’s values.</p></div></div>
+  <div class="two"><section class="card"><h2>What you own</h2>${bars(now.groups)}</section><section class="card"><h2>How quickly you could sell it</h2>${bars(now.access)}<p class="soft small" style="margin-top:12px">Net of debt.</p></section></div>
+  <section class="card"><div class="top"><h2>${idea ? 'Before and after adding it' : 'The whole portfolio'}</h2><label style="width:300px" class="noprint">Test adding an idea<select id="trial"><option value="">None</option>${ideas.map(i => h`<option value="${i.id}" ${flag(i.id === trial, 'selected')}>${i.name}</option>`)}</select></label></div><div class="scroll"><table class="plain" style="margin-top:10px"><thead><tr><th scope="col">Measure</th><th scope="col">Now</th>${next && h`<th scope="col">With ${idea.name}</th>`}</tr></thead><tbody>${rows.map(([l, f]) => h`<tr><td>${l}</td><td>${f(now)}</td>${next && h`<td><strong>${f(next)}</strong></td>`}</tr>`)}</tbody></table></div>${next && h`<p class="soft small" style="margin-top:10px">Treats the ${money(analyze(idea).invest)} as new money. If it would come from something you own, lower that holding first.</p>`}</section>
+  <section class="card"><h2>Holdings</h2><div class="scroll"><table class="plain"><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Debt</th><th scope="col">Share of assets</th><th scope="col">Return after tax</th></tr></thead><tbody>${own.map((i, k) => h`<tr><td><a href="#item/${i.id}">${i.name}</a></td><td>${money(worth(list[k]))}</td><td>${money(list[k].run.debt[0])}</td><td>${pct(worth(list[k]) / now.assets * 100, 0)}</td><td>${pct(list[k].ret)}</td></tr>`)}</tbody></table></div></section>`.s;
+  $('#trial').onchange = e => { trial = e.target.value; portfolioPage(); $('#trial').focus(); };
+}
+
+/* ---------- Assumptions ---------- */
+function assumptions() {
+  main.innerHTML = h`<div class="top"><div><h1>Your assumptions</h1><p>These apply to every investment, so changing one re-ranks everything.</p></div>${!doc.reviewed && h`<button class="btn main" id="fine">These are right for me</button>`}</div><div class="split"><section class="card" id="prof"><h2>Goals and taxes</h2><div class="fields" style="margin-top:14px">${E.PROFILE.map(d => field(d, doc.profile[d.key], 'p'))}</div></section>
+  <section class="card prose"><h2>How the numbers work</h2><p><strong>One yardstick.</strong> The after-tax return compares the cash you put in with everything you end up with. Income received early earns the spare-cash rate until the end, and any shortfall is funded at that same rate. This is a modified internal rate of return. The ordinary internal rate of return is shown too, but it flatters investments that pay early.</p>
+  <p><strong>Ranges.</strong> Each investment is run through ${E.PATHS} simulated futures using its yearly swing. Everything shares the same simulated stock market and interest rates, so holdings rise and fall together to the degree you set. The middle outcome sits below the expected one because losses take larger gains to recover.</p>
+  <p><strong>Bad case.</strong> The value falls by the amount you set and stays lower, with reduced income throughout. It is a stress test, not a worst case.</p><p><strong>Taxes included</strong></p><ul><li>Depreciation on buildings (27.5 years for homes, 39 for commercial), recaptured at up to 25% on sale</li><li>Rental losses carried forward until income or a sale uses them</li><li>Municipal, Treasury and corporate interest taxed differently, plus bond discounts and premiums</li><li>The home sale exclusion, and the 28% ceiling on collectibles</li></ul>
+  <p><strong>Not included</strong></p><ul><li>Live market prices. You enter every number and its source</li><li>Mortgage interest deductions on a home, the 20% business income deduction, like-kind exchanges, the alternative minimum tax and inheritance step-up</li><li>Losses are assumed to offset other gains, except on homes and collectibles</li><li>Depreciation you took before today on something you own is taxed as an ordinary long-term gain, not recaptured</li></ul><p class="soft">Growth, swing and correlation defaults are illustrations, not forecasts. This is a calculator, not investment or tax advice. Check tax treatment with your CPA before acting.</p></section></div>`.s;
+  if ($('#fine')) $('#fine').onclick = () => { doc.reviewed = true; changed(); location.hash = 'compare'; };
+  bind($('#prof'), E.PROFILE, () => doc.profile, () => { doc.profileAt = Date.now(); doc.reviewed = true; changed(); });
+}
+
+/* ---------- Saving ---------- */
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'investment';
+function download(content, name, type = 'application/json') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+const askPass = async wrong => {
+  let v = ''; const r = await dialog(h`<form method="dialog"><h2>This file is locked</h2><p class="soft">${wrong ? 'That passphrase did not work. Try again.' : 'Enter the passphrase used to save it.'}</p><label style="margin:14px 0">Passphrase<input type="password" id="pp" autocomplete="off"></label><div class="row"><button class="btn main" value="ok">Unlock</button><button class="btn" value="">Cancel</button></div></form>`, d => { $('#pp', d).oninput = e => { v = e.target.value; }; });
+  return r ? v : null;
+};
+async function absorb(str) { const r = await S.unpack(str, pass, askPass); if (r.pass) pass = r.pass; adopt(S.merge(doc, S.read(r.raw))); }
+let busy = false;
+async function once(fn) { if (busy) throw Error('A sync is already running. Try again in a moment.'); busy = true; try { return await fn(); } finally { busy = false; status(); } }
+/* Both targets read and combine before writing, so two people's edits survive. */
+async function syncFile() {
+  if (busy) { clearTimeout(fileTimer); fileTimer = setTimeout(autosave, 1500); return; }
+  await once(async () => {
+    const file = await handle.getFile(); if (file.size) await absorb(await file.text());
+    dirtyFile = false;
+    try { const text = await S.pack(doc, pass), w = await handle.createWritable(); await w.write(text); await w.close(); } catch (e) { dirtyFile = true; throw e; }
+  });
+}
+const syncGit = () => once(async () => {
+  const g = S.github(linked), info = await g.info();
+  if (!info.private && !pass) throw Error(linked.repo + ' is public, so anyone could read your finances. Make it private, or set a passphrase first.');
+  for (let i = 0; i < 3; i++) {
+    const cur = await g.get(); if (cur) await absorb(cur.text);
+    const sent = pending; if (await g.put(await S.pack(doc, pass), cur?.sha)) { pending -= sent; return; }
+  }
+  throw Error('GitHub did not accept the file. Someone else may be saving; try again in a moment.');
+});
+const db = (mode, fn) => new Promise((ok, no) => {
+  const o = indexedDB.open('mb2c', 1); o.onupgradeneeded = () => o.result.createObjectStore('h'); o.onerror = no;
+  o.onsuccess = () => { try { const r = fn(o.result.transaction('h', mode).objectStore('h')); r.onsuccess = () => ok(r.result); r.onerror = no; } catch (e) { no(e); } };
+});
+async function useFile(f) {
+  handle = f;
+  try { await syncFile(); await db('readwrite', s => s.put(f, 'file')).catch(() => {}); route(); toast('Connected to ' + f.name + '. Changes now save there on their own.'); }
+  catch (e) { handle = null; route(); throw e; }
+}
+async function openFiles(files) {
+  for (const f of files) try {
+    if (f.size > 1e7) throw Error('That file is too large to be an MB2C file.');
+    const r = await S.unpack(await f.text(), pass, askPass), old = S.legacy(r.raw);
+    if (old) { doc.items.push(...old.items); changed(); location.hash = 'compare'; route(); toast(`Added ${old.items.length} from your v1.6 file. ${old.notes.join(' ')}`); continue; }
+    const incoming = S.read(r.raw), n = incoming.items.length;
+    const choice = await dialog(h`<form method="dialog"><h2>Open ${f.name}</h2><p class="soft" style="margin-bottom:16px">It has ${n} ${n === 1 ? 'investment' : 'investments'}. Adding keeps yours and uses the newest version of any that match. Replacing removes everything saved in this browser.</p><div class="row"><button class="btn main" value="add">Add to mine</button><button class="btn danger" value="replace">Replace mine</button><button class="btn" value="">Cancel</button></div></form>`);
+    if (!choice) continue;
+    const before = structuredClone(doc);
+    if (choice === 'add') adopt(S.merge(doc, incoming)); else { handle = null; doc = incoming; }
+    changed(); location.hash = 'compare'; route(); toast('Opened ' + f.name + '.', 'Undo', () => { doc = before; changed(); route(); });
+  } catch (e) { toast(e.message); }
+}
+/* A leading = + or @ would run as a formula in a spreadsheet. */
+const cell = v => { let s = String(v ?? ''); if (/^[=+@\t\r]|^-(?![\d.])/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+function csv() {
+  const p = doc.profile, r = v => v == null ? '' : +v.toFixed(2);
+  const head = ['Name', 'Type', 'Status', 'Cash needed', 'Return after tax %', 'Before tax %', 'IRR %', 'Chance of reaching ' + p.hurdle + '% (%)', 'Low (1 in 10) %', 'High (9 in 10) %', 'Bad case %', '$100,000 becomes'];
+  return [head, ...doc.items.map(i => { const a = analyze(i); return [i.name, E.TYPES[i.type].name, LABEL[i.status], r(a.invest), r(a.ret), r(a.before), r(a.irr), r(a.spread?.beat), r(a.spread?.low), r(a.spread?.high), r(a.bad), r(a.grows)]; })].map(x => x.map(cell).join(',')).join('\r\n');
+}
+function storage() {
+  const can = 'showSaveFilePicker' in window;
+  main.innerHTML = h`<div class="top"><div><h1>Save and share</h1><p>The app and your numbers are separate files, so you can give anyone the app without giving them your finances. Everything you type is also kept in this browser.</p></div></div><div class="two">
+  <section class="card prose"><h2>iCloud Drive</h2>${can ? h`<p>${handle ? h`Connected to <strong>${handle.name}</strong>. Changes save there a moment after you make them.` : 'Pick a file in an iCloud Drive folder and changes save there on their own. Share that folder with family and each person’s edits are combined.'}</p><div class="row">${handle ? h`<button class="btn main" id="fsync">Sync now</button><button class="btn" id="foff">Disconnect</button>` : h`<button class="btn main" id="fnew">Create a file</button><button class="btn" id="fopen">Connect an existing file</button><button class="btn" id="fagain" hidden>Reconnect</button>`}</div>` : h`<p>This browser cannot save to a file on its own. Download everything below and put that file in iCloud Drive, or use Chrome or Edge on a Mac for automatic saving.</p>`}</section>
+  <section class="card prose"><h2>GitHub</h2>${linked ? h`<p>Linked to <strong>${linked.repo}</strong>. Each sync combines both copies, and GitHub keeps every earlier version.</p><div class="row"><button class="btn main" id="gsync">Sync now</button><button class="btn" id="goff">Unlink</button></div>` : h`<p>Best for a full history of changes and for using several devices.</p><ol class="small"><li><a href="https://github.com/new" target="_blank" rel="noopener noreferrer">Create a private repository</a> for the data, such as mb2c-data, with a README.</li><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a fine-grained token</a> limited to that repository, with Contents set to read and write.</li><li>Enter both here.</li></ol><form class="form" id="gform"><label>Repository<input name="repo" required placeholder="owner/mb2c-data" autocomplete="off"></label><label>File name<input name="path" required value="portfolio.json"></label><label class="wide">Token<input name="token" type="password" required autocomplete="off"></label><label class="wide"><input type="checkbox" name="keep"> Remember the token in this browser. Only on a computer you control.</label><button class="btn main">Link and sync</button></form>`}</section>
+  <section class="card prose"><h2>Files</h2><p>Open an MB2C file, including a worksheet, case or office file saved from v1.6.</p><div class="row"><button class="btn main" id="open">Open a file</button><button class="btn" id="down">Download everything</button><button class="btn" id="csv">Spreadsheet (CSV)</button><button class="btn" id="print">Print comparison</button><input type="file" id="files" accept=".json,application/json" multiple hidden></div></section>
+  <section class="card prose"><h2>Passphrase</h2><p>${pass ? 'On. Files you save are encrypted, and you will be asked for the passphrase once each visit.' : 'Off. Turn it on to encrypt what is saved to iCloud, GitHub and full downloads.'} It does not cover the copy kept in this browser, the spreadsheet or single investments you share. If you forget it, those files cannot be recovered.</p>${globalThis.crypto?.subtle ? h`<div class="row"><button class="btn" id="pset">${pass ? 'Change passphrase' : 'Set a passphrase'}</button>${pass && h`<button class="btn" id="poff">Turn off</button>`}</div>` : h`<p class="soft">Not available in this browser from a local file.</p>`}</section></div>`.s;
+  const on = (id, fn) => { const n = $('#' + id); if (n) n.onclick = async () => { n.disabled = true; try { await fn(); } catch (e) { if (e.name !== 'AbortError') toast(e.message); } finally { n.disabled = false; } }; };
+  const types = [{ description: 'MB2C portfolio', accept: { 'application/json': ['.json'] } }], allow = async f => await f.requestPermission({ mode: 'readwrite' }) === 'granted' && useFile(f);
+  on('fnew', async () => useFile(await showSaveFilePicker({ suggestedName: 'mb2c-portfolio.json', types })));
+  on('fopen', async () => { const [f] = await showOpenFilePicker({ types }); await allow(f); });
+  on('fsync', async () => { await syncFile(); route(); toast('Synced.'); });
+  on('foff', async () => { handle = null; await db('readwrite', s => s.delete('file')).catch(() => {}); route(); });
+  if (can && !handle) db('readonly', s => s.get('file')).then(f => { const n = $('#fagain'); if (f && n) { n.hidden = false; n.textContent = 'Reconnect ' + f.name; on('fagain', () => allow(f)); } }).catch(() => {});
+  on('gsync', async () => { await syncGit(); route(); toast('Synced with GitHub.'); });
+  on('goff', () => { linked = null; try { sessionStorage.removeItem(LINK); localStorage.removeItem(LINK); } catch {} route(); });
+  if ($('#gform')) $('#gform').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), b = $('button', e.target), repo = f.get('repo').trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return toast('Enter the repository as owner/name.');
+    b.disabled = true; linked = { repo, path: f.get('path').trim(), token: f.get('token').trim() };
+    try { await syncGit(); try { globalThis[f.get('keep') ? 'localStorage' : 'sessionStorage'].setItem(LINK, JSON.stringify(linked)); } catch {} route(); toast('Linked and synced with GitHub.'); }
+    catch (x) { linked = null; b.disabled = false; status(); toast(x.message); }
+  };
+  on('open', () => $('#files').click()); $('#files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; openFiles(f); };
+  on('down', async () => download(await S.pack(doc, pass), 'mb2c-portfolio-' + new Date().toLocaleDateString('en-CA') + '.json'));
+  on('csv', () => download('\ufeff' + csv(), 'mb2c-comparison.csv', 'text/csv'));
+  on('print', () => { location.hash = 'compare'; setTimeout(print, 300); });
+  on('pset', async () => {
+    let a = ''; const r = await dialog(h`<form method="dialog"><h2>Set a passphrase</h2><p class="soft">Use at least 12 characters. Write it down somewhere safe, because it cannot be reset.</p><label style="margin-top:14px">Passphrase<input type="password" id="p1" minlength="12" required autocomplete="new-password"></label><label style="margin:12px 0">Repeat it<input type="password" id="p2" required autocomplete="new-password"></label><div class="row"><button class="btn main" value="ok">Set passphrase</button><button class="btn" value="" formnovalidate>Cancel</button></div></form>`, d => { $('#p1', d).oninput = $('#p2', d).oninput = () => { a = $('#p1', d).value; $('#p2', d).setCustomValidity(a === $('#p2', d).value ? '' : 'The two do not match.'); }; });
+    if (r) { pass = a; changed(); route(); toast('Passphrase set. It applies from the next save.'); }
+  });
+  on('poff', () => { pass = null; changed(); route(); });
+}
+
+/* ---------- Routing ---------- */
+function route() {
+  const [page, id] = (location.hash.slice(1) || 'compare').split('/');
+  for (const a of $$('nav a')) { if (a.hash === '#' + (page === 'item' ? 'compare' : page)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  if (page === 'item') detail(id); else if (page === 'portfolio') portfolioPage(); else if (page === 'assumptions') assumptions(); else if (page === 'storage') storage(); else compare();
+  status();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
+let lastWidth = innerWidth;
+addEventListener('resize', debounce(() => { if (innerWidth === lastWidth || !$('#chart')) return; lastWidth = innerWidth; const it = find(location.hash.split('/')[1]); if (it) wealth($('#chart'), analyze(it)); }));
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { adopt(S.merge(doc, S.read(JSON.parse(e.newValue)))); if (!location.hash.startsWith('#item')) route(); } catch {} });
+addEventListener('beforeunload', e => { if (!storageOK || dirtyFile) e.preventDefault(); });
+route();
+})();
+</script>
+</body>
+</html>
